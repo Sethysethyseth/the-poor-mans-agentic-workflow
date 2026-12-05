@@ -125,7 +125,7 @@ upgrading the model.
 About half of all commits in the pilot were state and docs upkeep. That's
 the price of every step being auditable. When handoff is automatic, that
 tax moves from your time to the planner's tokens - it doesn't disappear.
-The ~40-line cap on the state file keeps it down, because every session
+The ~40-line cap on the handoff file keeps it down, because every session
 reads it.
 
 ## What the split actually moved (measured)

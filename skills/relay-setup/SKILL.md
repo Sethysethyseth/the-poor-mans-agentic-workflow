@@ -167,11 +167,13 @@ From the manifest alone:
 
 - **`AGENTS.md`** at the repo root - the rules every agent reads every
   session. Fill `references/agents-template.md`. It includes the
-  **handoff recipe** for these seats, so changing seats later means
-  editing one section. Keep it under ~80 lines; every line is paid for
-  by every session.
-- **`docs/STATE.md`** - what landed, what's in flight, and a
-  `Next action (human):` line that is never empty. Under ~40 lines.
+  **recipe for handing tasks to the builder**, so changing seats later
+  means editing one section. Keep it under ~100 lines; every line is
+  paid for by every session.
+- **`docs/HANDOFF.md`** - how one session hands the project to the next,
+  so nobody has to remember. Use `references/handoff-template.md`. It
+  leads with a `Next action (human):` line that is never empty, then an
+  "Open branches" table, so work spread across branches never gets lost.
 - **`docs/tasks/`** with one practice task, `u0-hello-relay.md`, written
   with `relay-plan`'s format.
 - **`.gitignore`** entry for `DELIVERY.md`.
@@ -211,9 +213,9 @@ with proof that it can fail.
 2. **The builder stops** with `DELIVERY.md` written and nothing
    committed. Point out that the stop is the design working.
 3. **Check it** with `relay-check`: re-run the check command fresh,
-   audit the report, make one commit, update the state file.
+   audit the report, make one commit, update the handoff file.
 4. **Show what happened:** one task file, a builder that never saw the
-   chat, one commit, and a state file naming what's next.
+   chat, one commit, and a handoff file naming what's next.
 
 If the automatic handoff fails here, fix it now, not on a real task. If
 it can't be fixed, fall back to manual, record why in the manifest, and
@@ -233,7 +235,7 @@ handoff, or wanting to change a skill.
    tools; don't trust the old list.
 3. **Re-assign seats** with step 2's reasoning, and re-check free-tier or
    plan facts that the change depends on.
-4. **Update only what the change touches:** the manifest, the handoff
+4. **Update only what the change touches:** the manifest, the builder
    section of `AGENTS.md`, and the tool-specific files. A new tool gets
    its files rendered; a dropped tool's files get removed, after showing
    the list.

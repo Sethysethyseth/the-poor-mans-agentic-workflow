@@ -1,17 +1,80 @@
-# Receipts - the evidence page
+# Receipts - what this workflow actually did
 
-This page is the full paper trail for the two-seat workflow's measured results.
-Everything claimed in the README and economics.md traces here; every number is
-inline so the page stands alone.
+Everything here comes from one real project:
+[LogChamp](https://github.com/Sethysethyseth/logchamp), a production
+fitness tracker, built from July to November 2026 on two $20 plans - a
+Claude plan as the planner, a Cursor plan as the builder. Every number
+traces to that repo's task queue and git history; the raw data is in
+[receipts-history.json](receipts-history.json).
 
-> [!NOTE]
-> **These numbers are from the earlier version of this workflow:** two
-> $20 plans, every handoff pasted by hand. The current default - handoff
-> runs itself, and the $20 tier splits work across one plan's models -
-> has no receipts of its own yet beyond the seven automatic tasks below.
-> They are kept as a historical record, not re-dated or smoothed.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="receipts-chart-dark.svg">
+  <img alt="Code commits per month on LogChamp, July to November 2026. Cheap builder through the loop: July 47, August 14, September 32, October 56, November 11. Planner or built directly: July 28, August 2, September 14, October 13, November 33." src="receipts-chart.svg" width="100%">
+</picture>
+
+## The headline
+
+| | |
+| --- | --- |
+| Tasks landed through the loop | **183** (July 2 - November 15) |
+| Built by the cheap builder | **171** (93% of tasks) |
+| Handed off automatically | **119** - the planner started the builder itself |
+| Sent back by the check at least once | **9** - caught before they landed |
+| Lines changed by landed tasks | ~100,000 |
+| Code commits written by the cheap builder | **160 of 253** (63%), all branches |
+
+| Month | Code commits by builder | Planner or direct | Tasks handed off automatically |
+| --- | --- | --- | --- |
+| Jul | 47 | 28 | 23 |
+| Aug | 14 | 2 | 5 |
+| Sep | 32 | 14 | 25 |
+| Oct | 56 | 13 | 55 |
+| Nov | 11 | 33 | 11 |
+
+## What the numbers say, good and bad
+
+- **The split held for four months.** From July to October the cheap
+  builder wrote most of the code, and by October nearly every task was
+  handed off automatically.
+- **The check earned its keep.** Nine tasks were sent back before
+  landing. In the first ten days alone, review caught two bugs that would
+  have broken production (code shipped ahead of its database change).
+- **The 93% and the 63% are both true.** 93% is of *tasks in the queue*;
+  63% is of *all code commits*. The gap is work the planner did itself -
+  fixes, design passes, direct asks - that never became a task.
+- **November flipped.** Most code was written directly by the planner,
+  in single cloud sessions, without the loop. The project's own notes give
+  two reasons: the builder's plan hit its credit cap mid-month, and
+  working "direct, in-seat" became the usual mode for cloud sessions. That's not hidden here - it's the reason
+  [`relay-tune`](../skills/relay-tune/SKILL.md) exists. When the model in
+  the planner seat gets good enough, the right split changes, and the
+  workflow should say so instead of pretending it doesn't.
+
+## How it was counted
+
+- **Tasks** - every `LANDED <sha>` entry in the project's
+  `docs/tasks/QUEUE.md`. Who built it is read from the entry's own notes:
+  "in-seat", "direct" or "no task block" means the planner; a named
+  builder run (Cursor, a model flag, a timeout) means the builder. 15
+  entries with no note are counted as builder, the protocol's default.
+- **Automatic** - the entry records the planner running the builder
+  itself (command-line run, hard timeout, model rung).
+- **Sent back** - the entry mentions the task bouncing at least once.
+- **Code commits** - non-merge commits on any branch that touch the app's
+  `client/` or `server/` folders.
+
+The queue was written by the agents themselves, so attribution is only as
+good as their notes. Where a note was missing, this page says so rather
+than guessing in the flattering direction - except the 15 defaults above,
+which follow the same rule the July pilot used.
 
 ---
+
+# The July pilot, in detail
+
+The original receipts from the first ten days (July 2-11), when every
+handoff was pasted by hand. Kept as written, not re-dated or smoothed.
+Raw data: [receipts-data.json](receipts-data.json).
 
 ## What was measured and how
 
@@ -208,7 +271,7 @@ delivery channel.
 
 ---
 
-## Autonomous-mode receipts (young, disclosed)
+## Autonomous-mode receipts (as of July 16 - superseded by the full history at the top)
 
 As of 2026-07-16, the autonomous relay has **seven landed units** across two
 waves - one code pilot unit, then a six-unit wave of four code and two

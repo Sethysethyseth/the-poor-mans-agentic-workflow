@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Code commits per month on LogChamp, July to November 2026, split by who wrote them. Cheap builder through the loop: July 47, August 14, September 32, October 56, November 11. Planner or direct: July 28, August 2, September 14, October 13, November 33. 160 of 253 code commits came from the cheap builder; in November most work moved to the planner building directly.">
+<style>.sans{font-family:ui-sans-serif,-apple-system,"Segoe UI",system-ui,Roboto,sans-serif}.mono{font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace}</style>
+<rect x="0" y="0" width="1000" height="420" rx="14" fill="#F5F7F9"/><rect x=".5" y=".5" width="999" height="419" rx="14" fill="none" stroke="#DCE3EA"/>
+<text class="mono" x="46" y="44" font-size="12" letter-spacing="2.4" fill="#8A96A4">LOGCHAMP · JULY–NOVEMBER 2026 · CODE COMMITS PER MONTH</text>
+<text class="sans" x="46" y="78" font-size="21" font-weight="700" fill="#16202B">The cheap builder wrote 160 of 253 code commits.</text>
+<rect x="46" y="94" width="12" height="12" rx="3" fill="#00897D"/><text class="sans" x="64" y="104.5" font-size="13" fill="#5A6875">Cheap builder, through the loop</text>
+<rect x="296" y="94" width="12" height="12" rx="3" fill="#B5761A"/><text class="sans" x="314" y="104.5" font-size="13" fill="#5A6875">Planner, or built directly</text>
+<line x1="96" y1="340.0" x2="950" y2="340.0" stroke="#DCE3EA" stroke-width="1"/>
+<text class="mono" x="86" y="344.0" font-size="11" text-anchor="end" fill="#8A96A4">0</text>
+<line x1="96" y1="292.5" x2="950" y2="292.5" stroke="#E3E8EE" stroke-width="1"/>
+<text class="mono" x="86" y="296.5" font-size="11" text-anchor="end" fill="#8A96A4">20</text>
+<line x1="96" y1="245.0" x2="950" y2="245.0" stroke="#E3E8EE" stroke-width="1"/>
+<text class="mono" x="86" y="249.0" font-size="11" text-anchor="end" fill="#8A96A4">40</text>
+<line x1="96" y1="197.5" x2="950" y2="197.5" stroke="#E3E8EE" stroke-width="1"/>
+<text class="mono" x="86" y="201.5" font-size="11" text-anchor="end" fill="#8A96A4">60</text>
+<line x1="96" y1="150.0" x2="950" y2="150.0" stroke="#E3E8EE" stroke-width="1"/>
+<text class="mono" x="86" y="154.0" font-size="11" text-anchor="end" fill="#8A96A4">80</text>
+<g><title>Jul: 47 builder, 28 planner/direct</title>
+<path d="M149.4 340 V232.375 q0 -4 4 -4 H209.4 q4 0 4 4 V340 Z" fill="#00897D"/>
+<path d="M149.4 226.375 V163.875 q0 -4 4 -4 H209.4 q4 0 4 4 V226.375 Z" fill="#B5761A"/></g>
+<text class="mono" x="181.4" y="151.875" font-size="12" text-anchor="middle" fill="#16202B">75</text>
+<text class="sans" x="181.4" y="360" font-size="13" text-anchor="middle" fill="#5A6875">Jul</text>
+<g><title>Aug: 14 builder, 2 planner/direct</title>
+<path d="M320.20000000000005 340 V310.75 q0 -4 4 -4 H380.20000000000005 q4 0 4 4 V340 Z" fill="#00897D"/>
+<path d="M320.20000000000005 304.75 V304.0 q0 -4 4 -4 H380.20000000000005 q4 0 4 4 V304.75 Z" fill="#B5761A"/></g>
+<text class="mono" x="352.20000000000005" y="292.0" font-size="12" text-anchor="middle" fill="#16202B">16</text>
+<text class="sans" x="352.20000000000005" y="360" font-size="13" text-anchor="middle" fill="#5A6875">Aug</text>
+<g><title>Sep: 32 builder, 14 planner/direct</title>
+<path d="M491.0 340 V268.0 q0 -4 4 -4 H551.0 q4 0 4 4 V340 Z" fill="#00897D"/>
+<path d="M491.0 262.0 V232.75 q0 -4 4 -4 H551.0 q4 0 4 4 V262.0 Z" fill="#B5761A"/></g>
+<text class="mono" x="523.0" y="220.75" font-size="12" text-anchor="middle" fill="#16202B">46</text>
+<text class="sans" x="523.0" y="360" font-size="13" text-anchor="middle" fill="#5A6875">Sep</text>
+<g><title>Oct: 56 builder, 13 planner/direct</title>
+<path d="M661.8000000000001 340 V211.0 q0 -4 4 -4 H721.8000000000001 q4 0 4 4 V340 Z" fill="#00897D"/>
+<path d="M661.8000000000001 205.0 V178.125 q0 -4 4 -4 H721.8000000000001 q4 0 4 4 V205.0 Z" fill="#B5761A"/></g>
+<text class="mono" x="693.8000000000001" y="166.125" font-size="12" text-anchor="middle" fill="#16202B">69</text>
+<text class="sans" x="693.8000000000001" y="360" font-size="13" text-anchor="middle" fill="#5A6875">Oct</text>
+<g><title>Nov: 11 builder, 33 planner/direct</title>
+<path d="M832.6 340 V317.875 q0 -4 4 -4 H892.6 q4 0 4 4 V340 Z" fill="#00897D"/>
+<path d="M832.6 311.875 V237.5 q0 -4 4 -4 H892.6 q4 0 4 4 V311.875 Z" fill="#B5761A"/></g>
+<text class="mono" x="864.6" y="225.5" font-size="12" text-anchor="middle" fill="#16202B">44</text>
+<text class="sans" x="864.6" y="360" font-size="13" text-anchor="middle" fill="#5A6875">Nov</text>
+<text class="sans" x="96" y="396" font-size="12.5" fill="#8A96A4">Commits that touch app code, all branches. In November most work moved to the planner building directly — see the receipts.</text>
+</svg>

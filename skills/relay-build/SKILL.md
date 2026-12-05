@@ -38,7 +38,7 @@ a person, stop and write the question into `DELIVERY.md` instead.
 - **Don't commit, push, or touch git.** The planner is the only writer
   for git and state - two agents committing one tree is the accident
   this workflow exists to prevent. The uncommitted tree *is* the handoff.
-- **Don't edit `docs/STATE.md`, `AGENTS.md`, this task file, or anything
+- **Don't edit `docs/HANDOFF.md`, `AGENTS.md`, this task file, or anything
   else in `docs/tasks/`.** A task that edits its own contract can't be
   checked against it.
 - **Don't retry without new information.** If a `DONE WHEN` line can't be

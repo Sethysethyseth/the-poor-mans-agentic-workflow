@@ -16,7 +16,7 @@ code.
 
 **Inputs:** the task file, `DELIVERY.md`, the working tree.
 
-**Done when:** the task is `LANDED <sha>` with the state file rewritten,
+**Done when:** the task is `LANDED <sha>` with the handoff file rewritten,
 or `BOUNCED` with the task file saying what to fix - and, in auto mode,
 the loop has reached one of its stops.
 
@@ -41,7 +41,7 @@ of the proof: red against a deliberate break, green once reverted.
   real tree. A line met only in prose isn't met.
 - **Deviations** - each declared one is accepted (say why) or sent back.
   One you found that wasn't declared is worse; say so.
-- **The stop** - nothing committed, no state files touched, no
+- **The stop** - nothing committed, no handoff or queue files touched, no
   dependencies added. If the builder committed anyway:
   `references/when-it-goes-wrong.md`.
 
@@ -64,31 +64,40 @@ of the proof: red against a deliberate break, green once reverted.
 - Push the working branch and confirm it arrived
   (`git log origin/<branch> -1`).
 
-## 5. Keep state
+## 5. Update the handoff
 
-You are the only writer.
+You are the only writer. `docs/HANDOFF.md` is how the next session -
+any agent, any tool - picks up without you, so write it for someone who
+wasn't here.
 
 - Set the task to `LANDED <sha>`. If a different builder than planned
   delivered it, note who.
-- Rewrite `docs/STATE.md`: what landed, what's in flight (or "nothing"),
-  and `Next action (human):` - **never empty.**
+- Rewrite `docs/HANDOFF.md` in place: `Next action (human):` first,
+  **never empty**; then what landed, what's in flight, and on which
+  branch. If this branch isn't merged yet, its row in "Open branches"
+  says what's on it and what happens next. Notes that are no longer
+  current move word for word to `docs/HANDOFF-ARCHIVE.md`.
 - Give the person a smoke list: 3-6 concrete things to look at on the
   running product. Checks prove the code; only eyes prove the product.
   Once a task passed an 11-line audit clean and the smoke check still
   found two live bugs. In auto mode, collect these and hand them over
   once per batch.
 
+**Before any session ends** - even one that landed nothing - the
+handoff is current. A session that leaves work on a branch without a row
+in "Open branches" has hidden it from every future session.
+
 ---
 
 ## 6. In auto mode: hand off the next task
 
-If `AGENTS.md` says the handoff is automatic, keep going instead of
+If `AGENTS.md` says handing tasks to the builder is automatic, keep going instead of
 stopping:
 
 1. Pick the next `QUEUED` task whose files don't collide with anything
    in flight. **If you're unsure whether two tasks collide, they do** -
    one at a time.
-2. Hand it off with the recipe in `AGENTS.md` - its timeout, its model
+2. Hand it to the builder with the recipe in `AGENTS.md` - its timeout, its model
    flag, no exceptions. Wait for the builder to stop (use scheduled
    wake-ups if the tool has them, rather than polling in a tight loop).
 3. Run steps 1-5 on the delivery. Repeat.

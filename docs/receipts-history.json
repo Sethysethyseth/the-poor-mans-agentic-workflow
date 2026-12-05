@@ -1,0 +1,1860 @@
+{
+ "_comment": "Every task the source project's queue (docs/tasks/QUEUE.md in Sethysethyseth/logchamp) records as LANDED with a commit, July 2 - November 15, 2026. delivered_by: 'planner' when the queue tags it in-seat / direct / no task block, or the July pilot data says planner_direct; 'builder' when the queue names the builder's run (Cursor, a rung, a --model flag) or, for 15 untagged rows, by the protocol's default. bounced: the queue entry mentions the task being sent back at least once. lines = insertions + deletions of the landing commit. handoff: 'automatic' when the queue entry records the planner running the builder itself (Channel B, a rung, a hard kill timeout, stream-json, autonomous); otherwise 'by hand'.",
+ "generated_date": "2026-12-05",
+ "repo": "Sethysethyseth/logchamp",
+ "tasks": [
+  {
+   "sha": "00c67dc",
+   "date": "2026-07-02",
+   "task": "b8-rpe-effort-pooling.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 296,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d4b1d72",
+   "date": "2026-07-02",
+   "task": "u6-weight-unit-pref.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 70,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d21608c",
+   "date": "2026-07-03",
+   "task": "u10-home-hero-dead-space.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 818,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d21608c",
+   "date": "2026-07-03",
+   "task": "u8-volume-trend-strength-sparklines.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 818,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d21608c",
+   "date": "2026-07-03",
+   "task": "u9-execution-legibility-balance-polish.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 818,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "f22989d",
+   "date": "2026-07-03",
+   "task": "u7-home-weekly-report.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 378,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "c7acb43",
+   "date": "2026-07-03",
+   "task": "b9-analytics-time-series.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 386,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "4ae0fbf",
+   "date": "2026-07-04",
+   "task": "l1-unilateral-side-logging.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 526,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "f66f9ea",
+   "date": "2026-07-04",
+   "task": "l2-tracked-exercise-indicator.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 305,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "f5767f8",
+   "date": "2026-07-04",
+   "task": "n3-analytics-subviews.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 106,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "4dcd829",
+   "date": "2026-07-04",
+   "task": "n2-profile-hub.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 925,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "b366e17",
+   "date": "2026-07-04",
+   "task": "n1b-mobile-chrome-fix.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 141,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d266242",
+   "date": "2026-07-04",
+   "task": "n1-bottom-tab-bar.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": true,
+   "lines": 326,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "de03801",
+   "date": "2026-07-04",
+   "task": "t3-dynamic-loading-screens.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 172,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "fbb054b",
+   "date": "2026-07-05",
+   "task": "l3-custom-exercises-server.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 895,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "cac5999",
+   "date": "2026-07-05",
+   "task": "l6-logging-focus-interruptions.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 162,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "3f7fe14",
+   "date": "2026-07-05",
+   "task": "(A6, no task block - Fable direct)",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 384,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "ef4ac98",
+   "date": "2026-07-05",
+   "task": "l2b-tracked-indicator-visibility.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 44,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "73becdc",
+   "date": "2026-07-06",
+   "task": "t3b-coldstart-lifter-loader.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 221,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "c0d37fb",
+   "date": "2026-07-06",
+   "task": "(no task block - Seth-directed Fable direct, off-queue)",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 55,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "3a530a7",
+   "date": "2026-07-06",
+   "task": "(no task block - Seth-directed Fable direct, off-queue)",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 41,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "33d613d",
+   "date": "2026-07-06",
+   "task": "l5-whats-new-visuals.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 254,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "62b3ec2",
+   "date": "2026-07-06",
+   "task": "l4-custom-exercise-ui.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 652,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "eeaa30c",
+   "date": "2026-07-07",
+   "task": "a6b-exercise-id-backfill.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 396,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "c7c8ca6",
+   "date": "2026-07-07",
+   "task": "a5-exercise-picker.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 995,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "0d2118e",
+   "date": "2026-07-07",
+   "task": "(no task block - Sonnet direct, direct-fix exception)",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 6,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "0743070",
+   "date": "2026-07-07",
+   "task": "a4-exercise-fk-linkage.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 509,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "3a6bc25",
+   "date": "2026-07-07",
+   "task": "(A1, no task block - Fable direct)",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 183,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "11b9c71",
+   "date": "2026-07-09",
+   "task": "n1-effort-neutral-formatting.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 298,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "c4e3ba8",
+   "date": "2026-07-09",
+   "task": "n5-exercise-detail-endpoint.md",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 689,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "46b8736",
+   "date": "2026-07-10",
+   "task": "n2-headline-stat-rebalance.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": true,
+   "lines": 347,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "4f37361",
+   "date": "2026-07-10",
+   "task": "n4-strength-tab-rework.md",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 218,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d1b2871",
+   "date": "2026-07-10",
+   "task": "n7-muscles-heatmap.md",
+   "delivered_by": "planner",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 796,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "537309c",
+   "date": "2026-07-10",
+   "task": "n3-exercises-tab-shell.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": true,
+   "lines": 789,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "28efeba",
+   "date": "2026-07-10",
+   "task": "n6-frontier-polish.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 141,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "f4baee3",
+   "date": "2026-07-11",
+   "task": "nt1-search-secondary-muscles.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 70,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "f26e783",
+   "date": "2026-07-11",
+   "task": "nt2-add-exercise-stepped-sheet.md",
+   "delivered_by": "builder",
+   "attribution": "pilot-data",
+   "bounced": false,
+   "lines": 1010,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "e0ba383",
+   "date": "2026-07-12",
+   "task": "ntfix1-nt2-smoke-bugs.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 71,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "98963f6",
+   "date": "2026-07-14",
+   "task": "nt3-entry-deferability-polish.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 62,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "018a6ae",
+   "date": "2026-07-15",
+   "task": "cw1-cursor-watch-dashboard.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1235,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "a26a2c8",
+   "date": "2026-07-15",
+   "task": "cw2-cursor-watch-autoopen.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 163,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "6907d4a",
+   "date": "2026-07-15",
+   "task": "cw3-cursor-watch-frontier-visuals.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1012,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "888e44d",
+   "date": "2026-07-15",
+   "task": "(NO BLOCK FILE - see notes)",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 60,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "a5294e3",
+   "date": "2026-07-16",
+   "task": "(NO BLOCK FILE - off-flow direct fix, July 16\n  evening Fable session)",
+   "delivered_by": "planner",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 6,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "f9a6dfd",
+   "date": "2026-07-16",
+   "task": "mw1-heading-pill-unnest.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 116,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "859f3d3",
+   "date": "2026-07-16",
+   "task": "mw2-identity-stamp-contract.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 164,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9511e8f",
+   "date": "2026-07-16",
+   "task": "mw3-reopen-completed-session.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 286,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "c005c2a",
+   "date": "2026-07-16",
+   "task": "mw4-per-side-analytics-audit.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 200,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "87d6b37",
+   "date": "2026-07-16",
+   "task": "mw5-decimal-values-audit.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 319,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "bfbbe56",
+   "date": "2026-07-16",
+   "task": "mw6-per-side-auto-first-pair.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 112,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "52e84cf",
+   "date": "2026-07-16",
+   "task": "mw8-reps-display-formatter.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 28,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "b6c885f",
+   "date": "2026-07-16",
+   "task": "mw7-custom-exercise-library-view.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 134,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "8dc799f",
+   "date": "2026-07-18",
+   "task": "fp1-rebrand-copy-polish.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 9,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "137e0ea",
+   "date": "2026-07-18",
+   "task": "fp0-frontier-parity-report.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 334,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "056be0c",
+   "date": "2026-07-19",
+   "task": "fp2-home-strip-coherence.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 143,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3de1749",
+   "date": "2026-07-19",
+   "task": "fp3-active-exercise-lens.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": true,
+   "lines": 335,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "d6180cf",
+   "date": "2026-07-19",
+   "task": "fp4-empty-state-ghosts.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 317,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9eb7e8d",
+   "date": "2026-07-19",
+   "task": "fp5-pr-detection.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": true,
+   "lines": 937,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "0805064",
+   "date": "2026-07-19",
+   "task": "fp6-weekly-digest.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 135,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f144fee",
+   "date": "2026-07-20",
+   "task": "fpfix1-standing-pr-semantics.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 313,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "a356e4a",
+   "date": "2026-07-21",
+   "task": "fp9-e1rm-validity-window.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 90,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "6ddda4b",
+   "date": "2026-07-21",
+   "task": "fp10-weekly-digest-hierarchy.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 140,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "5ca24f4",
+   "date": "2026-07-21",
+   "task": "fp11-exercise-detail-cards.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 299,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "876bd58",
+   "date": "2026-07-29",
+   "task": "e1-effort-capture-default-on.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 10,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3eadc64",
+   "date": "2026-07-29",
+   "task": "e2-effort-legacy-nudge.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 27,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "00e06d9",
+   "date": "2026-08-02",
+   "task": "f0-template-effort-signal-reaches-session.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 17,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3da8bf5",
+   "date": "2026-08-02",
+   "task": "f1-either-or-effort-signal.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": true,
+   "lines": 179,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "19c2c20",
+   "date": "2026-08-02",
+   "task": "e3-analytics-effort-rationale.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 5,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "965b2c8",
+   "date": "2026-08-02",
+   "task": "e4-effort-rationale-visible.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 19,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "bfa010a",
+   "date": "2026-08-03",
+   "task": "f2-legacy-effort-required-choice.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 34,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "0ee258b",
+   "date": "2026-08-03",
+   "task": "f3-live-session-effort-enforcement.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 200,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "83d82c8",
+   "date": "2026-08-04",
+   "task": "ai1-consent-entitlement-foundation.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 469,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "5c051bc",
+   "date": "2026-08-04",
+   "task": "ai2-connector-perimeter.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 421,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "eecd2e9",
+   "date": "2026-08-04",
+   "task": "ai3-mcp-server-readonly-tools.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 1306,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "c89570e",
+   "date": "2026-08-05",
+   "task": "ai4-workos-connector-auth.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 256,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "9a2f63a",
+   "date": "2026-08-05",
+   "task": "ai5-connector-onboarding-ux.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 112,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "c1398a8",
+   "date": "2026-08-05",
+   "task": "ai6-connector-rate-limit-identity.md",
+   "delivered_by": "planner",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 185,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d925bd2",
+   "date": "2026-08-08",
+   "task": "ai7-drop-unissuable-connector-scope.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 95,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "bca098b",
+   "date": "2026-08-08",
+   "task": "ai8-connector-login-uri-to-client.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 305,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "43a4ceb",
+   "date": "2026-08-08",
+   "task": "ai9-per-client-connector-instructions.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 243,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "ce51242",
+   "date": "2026-09-25",
+   "task": "ai10-ai-layer-live-proof.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 918,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "8ab7dcf",
+   "date": "2026-09-26",
+   "task": "cp1-coach-on-cursor-key.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1312,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "ebf7b80",
+   "date": "2026-09-26",
+   "task": "id1-connector-identity-bind.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 669,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "ab35aca",
+   "date": "2026-09-26",
+   "task": "sf1-smoke-fixes-connector-register.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 183,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "b9dd0ae",
+   "date": "2026-09-27",
+   "task": "cp2-coach-latency.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 606,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "b07fea2",
+   "date": "2026-09-27",
+   "task": "cq1-coach-weekly-cap.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 395,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "712b696",
+   "date": "2026-09-27",
+   "task": "wd1-discard-workout.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 489,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "21c0df6",
+   "date": "2026-09-29",
+   "task": "bk1-schema-block-persistence.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1046,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3220d3d",
+   "date": "2026-09-29",
+   "task": "bk2-block-format-parsers.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 2865,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "ec4c5a3",
+   "date": "2026-09-29",
+   "task": "bk4-block-ui-primitives.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1215,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "aadb365",
+   "date": "2026-09-29",
+   "task": "bk3-import-export-api.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 953,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f6d6f4e",
+   "date": "2026-09-29",
+   "task": "bk5-block-builder-core.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 4229,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "a004ced",
+   "date": "2026-09-29",
+   "task": "bk7-run-a-block-server.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 872,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "506b916",
+   "date": "2026-09-29",
+   "task": "bk5b-copy-forward-progression-view.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 875,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "4bfd5cd",
+   "date": "2026-09-29",
+   "task": "bk10-execution-block-branch.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 706,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "ab4a692",
+   "date": "2026-09-29",
+   "task": "bk6-import-export-ui.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1375,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "8a8e5f3",
+   "date": "2026-09-29",
+   "task": "bk8-run-a-block-client.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1421,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "06c0761",
+   "date": "2026-09-29",
+   "task": "bk9-logger-plan-timed-sets.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 706,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "8d3f3eb",
+   "date": "2026-09-29",
+   "task": "bk11-connector-block-drafts.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 932,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f901f84",
+   "date": "2026-09-29",
+   "task": "bk12-coach-block-assist.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1420,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f69f278",
+   "date": "2026-09-29",
+   "task": "bkf1a-builder-run-library-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 605,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "61dbae2",
+   "date": "2026-09-29",
+   "task": "bkf1b-import-page-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 375,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "0ddc413",
+   "date": "2026-09-29",
+   "task": "bkf1c-summary-timed-analytics-dates.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 152,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9082443",
+   "date": "2026-09-29",
+   "task": "bkf2-critic-round-2-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 168,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "1fc5bf8",
+   "date": "2026-09-30",
+   "task": "bks1-ai-layout-import.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 2260,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "5853dd4",
+   "date": "2026-09-30",
+   "task": "bks2-block-logger-planned-rows.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 1838,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "28af540",
+   "date": "2026-09-30",
+   "task": "bksf1a-logger-critic-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 787,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "095e517",
+   "date": "2026-09-30",
+   "task": "bksf1b-builder-search-critic-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 1559,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "fcba6f1",
+   "date": "2026-09-30",
+   "task": "bksf1c-import-critic-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": true,
+   "lines": 585,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d540d77",
+   "date": "2026-09-30",
+   "task": "bksf1d-library-home-critic-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 496,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "fb2bda1",
+   "date": "2026-09-30",
+   "task": "bks3-library-redesign.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1589,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "a4eeff0",
+   "date": "2026-09-30",
+   "task": "bks4-xlsx-upload.md",
+   "delivered_by": "builder",
+   "attribution": "default",
+   "bounced": false,
+   "lines": 296,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "d1c1940",
+   "date": "2026-10-01",
+   "task": "bksf2a-builder-search-round2.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 625,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "10cfb3a",
+   "date": "2026-10-01",
+   "task": "bksf2b-import-round2.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 309,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "848ff3b",
+   "date": "2026-10-01",
+   "task": "bksf2c-home-run-round2.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 281,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "2fd8773",
+   "date": "2026-10-01",
+   "task": "bksf3a-builder-range-header.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 38,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "b5e42f2",
+   "date": "2026-10-01",
+   "task": "bksf3b-logger-row-binding.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 317,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "ed92b31",
+   "date": "2026-10-05",
+   "task": "bkr2-coach-guardrails.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1345,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "eebadf4",
+   "date": "2026-10-05",
+   "task": "bkr-f1-finish-bar-keyboard.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 36,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3373a9b",
+   "date": "2026-10-05",
+   "task": "bkr1-ai-wait-loader.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 447,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "fb896ec",
+   "date": "2026-10-05",
+   "task": "bkr3-ai-file-fix.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1549,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "1f6d42a",
+   "date": "2026-10-05",
+   "task": "bkr4-builder-exercise-menu.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1129,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "52ee633",
+   "date": "2026-10-05",
+   "task": "bkr5-home-log-first.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 540,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "07bd1ea",
+   "date": "2026-10-06",
+   "task": "bkrf1a-builder-sheets-tokens.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 436,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "b1ed933",
+   "date": "2026-10-06",
+   "task": "bkrf1b-home-stability.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 401,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "4352e91",
+   "date": "2026-10-06",
+   "task": "bkrf1c-import-library-logger.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 812,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "077f4b2",
+   "date": "2026-10-06",
+   "task": "sr3-1-block-pause-resume.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 570,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9c7f1f1",
+   "date": "2026-10-06",
+   "task": "sr3-2-seven-day-week-cap.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": true,
+   "lines": 133,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "ba415bf",
+   "date": "2026-10-06",
+   "task": "sr3-3-builder-header-actions-effort-public.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 273,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "c6ae089",
+   "date": "2026-10-06",
+   "task": "sr3-5-block-exercise-per-side.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 235,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f1fbf55",
+   "date": "2026-10-06",
+   "task": "sr3-4-add-to-library-builder-import.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 334,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "468bab9",
+   "date": "2026-10-07",
+   "task": "sr3-6-long-press-reorder-days-weeks.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 577,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "cf4fdee",
+   "date": "2026-10-07",
+   "task": "sr3f1-library-resume-in-place-paused-look.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 257,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "b64de00",
+   "date": "2026-10-07",
+   "task": "sr3f2-builder-critic-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 182,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "ccf468b",
+   "date": "2026-10-07",
+   "task": "sr3f3-add-to-library-shorter-path.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 66,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "14d3d6c",
+   "date": "2026-10-08",
+   "task": "qol1-schema-coach-key-history.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 91,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "0437015",
+   "date": "2026-10-08",
+   "task": "qol2-training-preferences.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 973,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "63b545c",
+   "date": "2026-10-08",
+   "task": "qol3-builder-exercise-hold-to-move.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 519,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "6bb3301",
+   "date": "2026-10-08",
+   "task": "qol4-confirm-panel-finish-discard.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 769,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "be7334a",
+   "date": "2026-10-08",
+   "task": "qol5-server-fixes-413-history-cap.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 194,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "1812ecd",
+   "date": "2026-10-08",
+   "task": "qol7-repeat-last-time.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 980,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "27a25b4",
+   "date": "2026-10-08",
+   "task": "qol8-edit-custom-exercises.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 784,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "2e978bf",
+   "date": "2026-10-08",
+   "task": "qol9-builder-polish.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 676,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "d36b5bc",
+   "date": "2026-10-08",
+   "task": "qol10-coach-history.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 973,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "db81a73",
+   "date": "2026-10-08",
+   "task": "qol11-byo-key-vault.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 575,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "e7afea7",
+   "date": "2026-10-08",
+   "task": "qol12-rest-timer.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 496,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "e4c117b",
+   "date": "2026-10-08",
+   "task": "qol13-small-visual-fixes-connector-forward.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 77,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3e89f40",
+   "date": "2026-10-08",
+   "task": "qol14-whats-new-system.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 494,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9a57cef",
+   "date": "2026-10-08",
+   "task": "qol15-whats-new-release.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 293,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f651c21",
+   "date": "2026-10-09",
+   "task": "mx0-motion-previews.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 3866,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "2cdeee0",
+   "date": "2026-10-09",
+   "task": "mx1-4-analytics-motion.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 2962,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "d309919",
+   "date": "2026-10-09",
+   "task": "mx5-6-shell-transitions.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1170,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "97d028d",
+   "date": "2026-10-09",
+   "task": "mxf1-critic-round-1-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 929,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "dd2052f",
+   "date": "2026-10-09",
+   "task": "qolf1-workout-bar-home-confirm-analytics.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 264,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "2c59605",
+   "date": "2026-10-09",
+   "task": "qolf2-coach-page-history-key-form.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 396,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "e9a893a",
+   "date": "2026-10-09",
+   "task": "qolf3-logger-room-and-cues.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 327,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "6483ec4",
+   "date": "2026-10-09",
+   "task": "qolf4-prefs-polish-builder-selection.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 112,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f857166",
+   "date": "2026-10-09",
+   "task": "qolf5-repeat-last-effort-hint.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 118,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9d6b646",
+   "date": "2026-10-09",
+   "task": "qolf6-logger-round-2-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 218,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "47328fe",
+   "date": "2026-10-09",
+   "task": "qolf7-round-2-fixes-coach-prefs-run-home.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 127,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9c27ff3",
+   "date": "2026-10-09",
+   "task": "qolf8-logging-setup-strip-into-the-workout.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 107,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "2d4cb0e",
+   "date": "2026-10-09",
+   "task": "qolf9-setup-strip-hotbar.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 203,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "20daef5",
+   "date": "2026-10-10",
+   "task": "mxf2-smoke-round-1-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 389,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "266554f",
+   "date": "2026-10-10",
+   "task": "mxc1-coach-keeps-working.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1106,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "ff2c4e0",
+   "date": "2026-10-10",
+   "task": "mxf3-smoke-round-2-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 819,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "d6ae69b",
+   "date": "2026-10-10",
+   "task": "mxf4-critic-r1-typing-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 743,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3378250",
+   "date": "2026-10-10",
+   "task": "mxf5-critic-r2-visual-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 399,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f14762d",
+   "date": "2026-10-11",
+   "task": "mxf6-coach-reliability.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 1247,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "fec6d06",
+   "date": "2026-10-11",
+   "task": "mxf7-critic-r3-app-fixes.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 297,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "9a500e8",
+   "date": "2026-10-11",
+   "task": "(direct fix, no block) mxf8",
+   "delivered_by": "planner",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 80,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "78a4cd6",
+   "date": "2026-11-09",
+   "task": "mxf9-exercise-detail-inline.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 318,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "f5826af",
+   "date": "2026-11-09",
+   "task": "(direct fix, no block) mxf10",
+   "delivered_by": "planner",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 39,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "1bf3ee7",
+   "date": "2026-11-09",
+   "task": "mxf11-swipe-away-bars.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 496,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "eb2b5eb",
+   "date": "2026-11-11",
+   "task": "ar1-arena-stage-one-motion.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 675,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "3efc76d",
+   "date": "2026-11-11",
+   "task": "ar2-arena-closer-look-and-eggs.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 486,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "af50434",
+   "date": "2026-11-12",
+   "task": "ar2f-arena-open-size-and-strip-polish.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 166,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "cfc6da7",
+   "date": "2026-11-12",
+   "task": "ar3-arena-sheet-skin.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 451,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "38362ef",
+   "date": "2026-11-12",
+   "task": "ar4-arena-boards-from-real-data.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 501,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "a152bf9",
+   "date": "2026-11-12",
+   "task": "ar5-arena-places.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 165,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "cd5bc64",
+   "date": "2026-11-14",
+   "task": "ar-r1a-fable-design-pass.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 337,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "58d2615",
+   "date": "2026-11-14",
+   "task": "ar-r1b-arena-round-1-build.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": true,
+   "lines": 1168,
+   "handoff": "automatic"
+  },
+  {
+   "sha": "2ef8fec",
+   "date": "2026-11-15",
+   "task": "ar-critique-ledger.md rows 14-24",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 43,
+   "handoff": "by hand"
+  },
+  {
+   "sha": "ed36b7b",
+   "date": "2026-11-15",
+   "task": "ar7-wn-arena-default-whats-new.md",
+   "delivered_by": "builder",
+   "attribution": "queue-tag",
+   "bounced": false,
+   "lines": 163,
+   "handoff": "automatic"
+  }
+ ],
+ "code_commits_by_month": {
+  "_comment": "Non-merge commits on any branch touching client/ or server/. builder = a landed builder task's commit; planner_or_direct = everything else.",
+  "2026-07": {
+   "builder": 47,
+   "planner_or_direct": 28
+  },
+  "2026-08": {
+   "builder": 14,
+   "planner_or_direct": 2
+  },
+  "2026-09": {
+   "builder": 32,
+   "planner_or_direct": 14
+  },
+  "2026-10": {
+   "builder": 56,
+   "planner_or_direct": 13
+  },
+  "2026-11": {
+   "builder": 11,
+   "planner_or_direct": 33
+  }
+ }
+}

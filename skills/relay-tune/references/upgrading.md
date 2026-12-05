@@ -9,7 +9,7 @@ re-verifying claims about prices, plans, and tools.
 ## Part 1 - upgrading an install
 
 A project that installed this workflow holds generated files: `AGENTS.md`,
-a state file, a queue, adapters, skills. Some have been edited on purpose
+a handoff file, a queue, adapters, skills. Some have been edited on purpose
 - the project's own gotchas, its check command, a rule its own review
 produced.
 
@@ -63,7 +63,7 @@ doesn't know about it.
 ### 4. Verify the install still works
 
 - The check command still runs.
-- The state file still names exactly one next action.
+- The handoff file still names exactly one next action.
 - Every skill `AGENTS.md` names still exists at its path.
 - Adapters still point at the source files, and none has grown a *copy* of
   content that belongs in one. **Adapter drift is the failure this
