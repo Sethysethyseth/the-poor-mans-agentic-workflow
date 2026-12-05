@@ -1,9 +1,10 @@
 # Building a check command that can actually fail
 
-Referenced by `relay-setup` (question P2/P2a) and by `relay-review`.
+Referenced by `relay-setup` (the check command in the manifest) and by
+`relay-check`.
 
 The check command is the instrument every review re-runs. Without one, the
-workflow hands the reviewer its most load-bearing step with nothing to
+workflow hands the check step its most load-bearing step with nothing to
 run: the builder's evidence degrades to "show the change running," and
 review degrades to reading a diff and hoping.
 
@@ -25,8 +26,8 @@ for:
 5. For docs or content: the links resolve, the frontmatter parses.
 
 Any of these is worth more than nothing, and every one can fail for a real
-reason. Pick one, wire it to a single command, write it into the agent
-contract.
+reason. Pick one, wire it to a single command, write it into
+`AGENTS.md`.
 
 ## Then prove it red
 
@@ -43,11 +44,11 @@ So prove falsifiability before accepting it:
 4. Run it again. Watch it go green. Capture that too.
 
 Both halves go in the delivery report like any other evidence, and the
-reviewer re-runs both. A check that only ever showed green is a bounce.
+planner re-runs both. A check that only ever showed green gets sent back.
 
 ## Build it through the loop, on the first task
 
-The command gets *decided* at setup time so the contract can name it, but
+The command gets *decided* at setup time so `AGENTS.md` can name it, but
 it gets *built* as a task file - handed off, delivered, reviewed, landed
 like anything else.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which Level Am I</title>
+<title>Which tier am I?</title>
 <style>
 :root {
   --paper:        #EEF1F5;
@@ -66,9 +66,9 @@ h1 {
 }
 .standfirst b { color: var(--ink); font-weight: 600; }
 
-/* ---- the four cards ---- */
+/* ---- the three cards ---- */
 .levels {
-  display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
   gap: 14px;
 }
 .lv {
@@ -173,7 +173,7 @@ code {
 }
 
 @media (max-width: 860px) {
-  .levels { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .levels { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .panel { grid-template-columns: 1fr; }
@@ -189,38 +189,30 @@ code {
 
   <header>
     <p class="eyebrow">The Poor Man's Agentic Workflow</p>
-    <h1>Which level am I?</h1>
-    <p class="standfirst">Four places to stand, and <b>every one of them is a fine place to stop.</b>
-    Click a level to see what it actually involves — what you need, what it costs you,
-    and the catch nobody should discover later.</p>
+    <h1>Which tier am I?</h1>
+    <p class="standfirst">The loop is the same at every price. <b>What changes is who sits in each
+    seat.</b> Click a tier to see what you need, what you get, and the catch.</p>
   </header>
 
   <section class="levels" id="levels">
     <button class="lv on" data-accent="smart" data-i="0">
-      <span class="num">Level 0</span>
-      <span class="name">Just one agent</span>
-      <span class="price">$0–20/mo</span>
-      <span class="roles"><i class="role s">PLAN</i><i class="role s">BUILD</i><i class="role n">NONE</i></span>
-      <span class="hand">NO REVIEW STEP</span>
-    </button>
-    <button class="lv" data-accent="smart" data-i="1">
-      <span class="num">Level 1</span>
-      <span class="name">The full loop</span>
-      <span class="price">~$20/mo</span>
+      <span class="num">Free · Try it</span>
+      <span class="name">Taste the loop</span>
+      <span class="price">$0</span>
       <span class="roles"><i class="role s">PLAN</i><i class="role s">BUILD</i><i class="role s">CHECK</i></span>
-      <span class="hand">HANDOFF: YOU</span>
+      <span class="hand">HANDOFF: AUTO OR BY HAND</span>
+    </button>
+    <button class="lv" data-accent="cheap" data-i="1">
+      <span class="num">$20 · Most people</span>
+      <span class="name">One plan, split</span>
+      <span class="price">$20/mo</span>
+      <span class="roles"><i class="role s">PLAN</i><i class="role c">BUILD</i><i class="role s">CHECK</i></span>
+      <span class="hand auto">HANDOFF: AUTOMATIC</span>
     </button>
     <button class="lv" data-accent="cheap" data-i="2">
-      <span class="num">Level 2 · Capacity</span>
-      <span class="name">A second seat</span>
-      <span class="price">~$40/mo</span>
-      <span class="roles"><i class="role s">PLAN</i><i class="role c">BUILD</i><i class="role s">CHECK</i></span>
-      <span class="hand">HANDOFF: YOU</span>
-    </button>
-    <button class="lv" data-accent="cheap" data-i="3">
-      <span class="num">Level 3 · Autonomy</span>
-      <span class="name">It runs itself</span>
-      <span class="price">~$40/mo</span>
+      <span class="num">$40 · Capacity</span>
+      <span class="name">Two plans</span>
+      <span class="price">$40/mo</span>
       <span class="roles"><i class="role s">PLAN</i><i class="role c">BUILD</i><i class="role s">CHECK</i></span>
       <span class="hand auto">HANDOFF: AUTOMATIC</span>
     </button>
@@ -228,7 +220,7 @@ code {
 
   <section class="panel" aria-live="polite">
     <div>
-      <span class="tag" id="tag" data-accent="smart">Level 0</span>
+      <span class="tag" id="tag" data-accent="smart">Free</span>
       <h2 id="ptitle"></h2>
       <div id="pbody"></div>
     </div>
@@ -236,50 +228,44 @@ code {
   </section>
 
   <section class="explain">
-    <h2>So what <em>is</em> the cheap agent?</h2>
-    <p>It is not an API key, and it is not a special product. It is simply a second coding
-    agent — one that can read your repo, run commands, and edit files — running on a plan
-    that charges less per token than your good one. <em>Any</em> agent that can read your
-    repo qualifies. The workflow never names a vendor.</p>
+    <h2>How does the planner hand work to the builder?</h2>
+    <p>The builder is just a coding agent that can read your repo, run commands, and edit files,
+    on a model that costs less than your planner. Setup picks the best way your tools allow,
+    and you can change it later by running setup again.</p>
 
     <div class="two">
       <div class="box">
-        <h3>Form one · inside an editor</h3>
-        <p>You open the agent and paste the one-line handoff yourself. This is what
-        <b>Level 2</b> looks like, and it is all you need there.</p>
+        <h3>A subagent</h3>
+        <p>The planner starts the builder inside its own session, on a cheaper model. This is
+        how <b>the $20 tier</b> usually works — one plan, nothing extra to install.</p>
       </div>
       <div class="box">
-        <h3>Form two · a headless CLI</h3>
-        <p>The same agent as a terminal command, scriptable and able to run unattended.
-        <b>Level 3 requires this form</b> — the reviewer has to drive the builder
-        programmatically, and it cannot type into a window.</p>
+        <h3>A command-line run</h3>
+        <p>The planner runs your other plan's agent as a terminal command that works and exits.
+        This is how <b>the $40 tier</b> works, with any company's agent in either seat.</p>
       </div>
     </div>
 
-    <p style="margin-top:18px">The worked example everything here was measured on is
-    <b>Cursor Pro at $20/mo</b>. Its agent runs both ways: in the editor, and as
-    <code>cursor-agent</code> in a terminal with a non-interactive mode built for scripts
-    and CI. That second form is what makes Level 3 possible at all.</p>
+    <p style="margin-top:18px">And there is always a third way: <b>you paste one line</b> into the
+    builder yourself. It's the clearest way to see exactly what the builder is given, so some
+    people do it for their first few tasks. Same task file, same result.</p>
 
     <div class="two">
       <div class="box">
         <h3>The part people get wrong</h3>
-        <p>You are <b>not</b> buying prepaid API credits. Cursor Pro is a subscription
-        with usage included — as of Aug 2026, $20/mo carrying $20 of third-party model
-        usage plus its own models. A CLI API key exists, but it is for authenticating
-        automation, not a separate meter you top up.</p>
+        <p>The second plan is a <b>subscription with usage included</b>, not prepaid API
+        credits. An API key may exist for automation, but it's not a meter you top up.</p>
       </div>
       <div class="box">
-        <h3>Why that distinction matters</h3>
-        <p>The whole <b>$40/mo</b> claim depends on the second seat being a flat
-        subscription. If it were metered API billing, the number would not be $40 — it
-        would be however much you used. Exceed the included allowance and it continues at
-        pay-as-you-go rates, which is precisely where <b>"the $40 can creep"</b> comes from.</p>
+        <h3>Why that matters</h3>
+        <p>The <b>$40/mo</b> only holds if both seats are flat subscriptions. On metered
+        billing the number would be however much you used — which is exactly how
+        <b>"the $40 can creep"</b>. Leave overage billing off.</p>
       </div>
     </div>
 
-    <p class="stamp">Cursor plan terms verified against cursor.com 2026-08-15. Prices and
-    included allowances move — re-check before trusting this figure.</p>
+    <p class="stamp">Plans and free allowances change often. Setup checks the vendor's current
+    page before promising anything — see the economics page for dated facts.</p>
   </section>
 
 </div>
@@ -290,57 +276,43 @@ code {
 
   var L = [
     {
-      accent: "smart", tag: "Level 0", title: "Just one agent, no process",
+      accent: "smart", tag: "Free · Try it", title: "The whole loop, on a free agent",
       body: [
-        "One coding agent, your project, nothing from this workflow installed. Open it, ask for a small real change, watch what happens.",
-        "The point is not productivity — it is <em>calibration</em>. You find out what an agent is confident about, what it invents, and how it behaves when it does not know something."
+        "One free coding agent plays every role, each in a <em>fresh session</em> — one plans the task, a fresh one builds it, and the planner checks it against the task file and re-runs the tests.",
+        "Fresh sessions are the trick. The session that checks the work didn't write it, so it can't be fooled by its own reasoning. That's where the quality comes from, and it costs nothing."
       ],
       fields: [
-        ["You need", "One agent. Whichever you already pay for."],
-        ["Costs you", "$0–20/mo, depending on the plan."],
-        ["Time to start", "Minutes. Nothing is generated."]
+        ["You need", "A free plan whose agent can edit files and run commands."],
+        ["Costs you", "$0. Free limits are small and often unpublished."],
+        ["Good for", "A few small tasks, to see if you like it."]
       ],
-      catch: "<b>There is no review step.</b> You are trusting one agent's account of its own work. Fine for a taste — and the first time it confidently breaks something is the argument for Level 1."
+      catch: "<b>Free tiers change often, and some don't include a coding agent at all</b> — Claude's free plan doesn't include Claude Code, for example. Setup checks what your free plan includes today before promising anything. No cost split here either: one model does everything."
     },
     {
-      accent: "smart", tag: "Level 1", title: "The whole loop, on one seat",
+      accent: "cheap", tag: "$20 · Most people", title: "One plan, split across its models",
       body: [
-        "Now the workflow is installed. The same agent plays all three roles, but in <em>separate sessions</em> — one plans the task, a fresh one builds it, a third checks it against the task file and re-runs the tests.",
-        "Separate sessions are the trick. The session that checks the work has no memory of writing it, so it cannot be fooled by its own reasoning. That is where the quality comes from, and it costs nothing extra."
+        "Your plan's strongest model plans and checks. Its cheaper model builds, started automatically — usually as a subagent inside the same session.",
+        "Cheaper models generally use less of your limit per task, so your strong model's share lasts longer. The handoff runs itself; you read results and approve merges."
       ],
       fields: [
-        ["You need", "One agent. Same plan as Level 0."],
-        ["Costs you", "~$20/mo, plus copy-paste per handoff."],
-        ["You learn", "Exactly what the builder gets handed."]
+        ["You need", "One paid plan with a coding agent."],
+        ["Costs you", "$20/mo."],
+        ["You gain", "More done per limit, and no pasting."]
       ],
-      catch: "<b>Every role shares one usage limit</b>, so this is where the squeeze bites hardest — building burns the same allowance planning needs. You get the fresh second look; you don't get a second opinion from a different model."
+      catch: "<b>Still one usage limit.</b> Planning and building draw from the same allowance, so a heavy week can still lock you out. The <code>MODEL:</code> line on each task is what keeps the typing on the cheap model — it only works if it's honest."
     },
     {
-      accent: "cheap", tag: "Level 2 · Capacity", title: "A cheap second agent does the typing",
+      accent: "cheap", tag: "$40 · Capacity", title: "A second plan does the building",
       body: [
-        "A second, cheaper agent takes over building. Nothing else changes — same task files, same review, same everything. You are still pasting the handoff yourself.",
-        "What you have bought is <em>capacity</em>. Your good model stops spending its limit on mechanical work, so it is there when you need judgment. This is the setup every number in the receipts was measured on."
+        "A second plan — from any company — becomes the builder, run by the planner through its command-line mode. ChatGPT and Claude, Cursor and Codex: whatever you have.",
+        "What you buy is <em>two limits that fail independently</em>. A planner lockout doesn't stop a build, and an exhausted builder doesn't touch your planning time. It's also a different company's model reading the same task — a real second opinion. Every number in the receipts was measured on two plans like this."
       ],
       fields: [
-        ["You need", "A second agent plan, ~$20/mo."],
-        ["Costs you", "~$40/mo total."],
-        ["You gain", "Your good seat stops running out."]
+        ["You need", "A second plan whose agent runs from the command line."],
+        ["Costs you", "$40/mo total."],
+        ["You gain", "Your planner stops running out."]
       ],
-      catch: "<b>The $40 can creep.</b> Let an expensive model do the typing and the allowance drains fast. Every task file carries a line naming which tier should run it — that is the control, and it only works if you actually use it."
-    },
-    {
-      accent: "cheap", tag: "Level 3 · Autonomy", title: "The handoffs stop needing you",
-      body: [
-        "Same two seats, same cost. The difference is that the reviewer now dispatches tasks to the builder itself, watches the run, audits the result and picks up the next one — a whole batch per session.",
-        "This buys <em>your attention back</em>, not capacity. That is why it costs the same as Level 2 and why it is a genuinely separate decision rather than the next rung up.",
-        "Worth setting up alongside it: a terminal that keeps several panes alive, so the builder run, the reviewer session and your own prompt are visible at once. <b>WezTerm</b> is the one to reach for — multiplexing built in, and the same program on every platform — or tmux if you already live in it. A convenience, not a requirement."
-      ],
-      fields: [
-        ["You need", "The builder as a <em>headless CLI</em>."],
-        ["Costs you", "~$40/mo. Same as Level 2."],
-        ["You gain", "One session per batch, not per task."]
-      ],
-      catch: "<b>Deploys, merges, and anything destructive still wait for you</b> — at every level, without exception. And this is the least-proven part of the workflow: you cannot supervise a loop you have never run by hand."
+      catch: "<b>The $40 can creep</b> if an expensive model ends up doing the typing, or if either seat is pay-per-use. And when you're hitting limits weekly even here, buy the bigger plan — outgrowing this is a graduation, not a failure."
     }
   ];
 

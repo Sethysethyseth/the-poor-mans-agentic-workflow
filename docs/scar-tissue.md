@@ -27,8 +27,8 @@ the rules it bought are the least deletable in the whole setup:
 **a single committer, a single state-file writer, the executor never
 commits even though it can**, worktrees for any parallelism, and an
 untracked-files-visible `git status` immediately before every commit.
-*Lives in:* the generated agent contract; manifest item S3 (marked
-not-deletable, and this incident is why).
+*Lives in:* the generated `AGENTS.md` (Seats); listed as structural in
+[`relay-tune`](../skills/relay-tune/SKILL.md), and this incident is why.
 
 ### The serialization violation (three units, one tree)
 
@@ -37,9 +37,9 @@ serializing them. It produced **six reviewer fixes - the messiest
 session on record**. Nothing was lost, but the protocol's cost model
 inverted: review became reconstruction. The messiest session being the
 one that broke the protocol is the protocol arguing for itself.
-*Lives in:* Mode 1 as the default, Mode 2 gated behind ~3 clean
-serialized units and file-disjoint blocks
-([protocol.md](protocol.md#the-two-modes-serialization-not-driving)).
+*Lives in:* one task at a time by default, parallel builders only in
+separate worktrees
+([handoff.md](../skills/relay-setup/references/handoff.md)).
 
 ### Cloud-synced folders eat repos
 
@@ -47,9 +47,9 @@ The source project's repo lives inside a cloud-sync folder, and the
 pilot paid for it repeatedly: stale-looking files after writes (sync
 lag) and file-lock hangs - including a routine `git stash` that hung
 outright, which is why the pilot's merge mechanics moved to `git
-worktree`. *Lives in:* manifest section 0's repo-location item; the
-hard rule that worktrees MUST live outside cloud sync
-([setup.md](setup.md#step-0---machine-tooling-before-any-protocol-content)).
+worktree`. *Lives in:* [`relay-setup`](../skills/relay-setup/SKILL.md) step 1's
+cloud-sync warning; worktrees outside cloud sync
+([handoff.md](../skills/relay-setup/references/handoff.md)).
 
 ## Verification
 
@@ -61,8 +61,7 @@ This is the original receipt for the gate's economics: **skipping review
 to save tokens costs more tokens than it saves**, because rework
 sessions are the most expensive sink there is. Every later version of
 the workflow moved the gate; none removed it.
-*Lives in:* the review-and-land step of every loop variant
-([protocol.md](protocol.md#the-loop)).
+*Lives in:* [`relay-check`](../skills/relay-check/SKILL.md), step 4.
 
 ### "The executor lies about done"
 
@@ -72,8 +71,8 @@ claim, not evidence. The reviewer **re-runs the check lanes fresh on
 every delivery, SHA-verifies every commit, and confirms pushes actually
 reached the remote** before treating anything as deployed. The delivery
 report exists so this audit is cheap - a claim to audit, not a tree to
-reconstruct. *Lives in:* verify-before-trust in the generated agent
-contract; the reviewer checklist.
+reconstruct. *Lives in:* verify-before-trust in the generated `AGENTS.md`;
+[`relay-check`](../skills/relay-check/SKILL.md) step 1.
 
 ### July 12 - the two bugs a clean audit missed
 
@@ -83,8 +82,8 @@ the standing checklist, not from vibes - then found **two live defects**
 (a status-display lag and a failed fetch on a fresh-creation path).
 Checks prove the code; only eyes prove the product. The smoke checklist
 is what makes that human verification a bounded task that actually
-happens. *Lives in:* human-steering mechanism #6
-([steering.md](steering.md#human-steering-mechanisms-each-with-its-pilot-receipt)).
+happens. *Lives in:* the smoke list in
+[`relay-check`](../skills/relay-check/SKILL.md) step 5.
 
 ### July 7 - the wrong belief that failed a deploy
 
@@ -94,8 +93,7 @@ because the rule fired: when reality contradicts a state file, query the
 system of record and correct the file in place, immediately. A wrong
 belief in an always-read file is a loop generator; every session that
 trusts it fails the same way. The correction is recorded in place in the
-pilot's archive. *Lives in:* anti-loop mechanism #5
-([steering.md](steering.md#anti-loop-mechanisms-agent-side)).
+pilot's archive. *Lives in:* verify-before-trust in the generated `AGENTS.md`.
 
 ## Deploys and databases
 
@@ -108,8 +106,8 @@ review** (two units flagged for code-ahead-of-DB sequencing before any
 deploy - the "2 would-have-broken-prod defects" in the receipts). The
 rule: **the migration lands before the dependent code deploys, always,
 in every environment**, and migrations are a gated, human-run track -
-pushing code never migrates a database. *Lives in:* manifest gate item
-G3; the generated agent contract's schema-change rule.
+pushing code never migrates a database. *Lives in:* the
+ask-first list in the generated `AGENTS.md` (migrations).
 
 ### July 3 - the dev server that silently hit prod
 
@@ -119,9 +117,9 @@ never point at prod, and **human smoke verification happens on the
 deployed build, never a dev server** - the deployed artifact is the real
 one anyway. Relay consequence: review gates the commit; the human's
 visual sign-off gates the next unit and the release, on a deployment.
-*Lives in:* the post-push smoke checklist
-([steering.md](steering.md)); the safety invariants in the generated
-contract.
+*Lives in:* the smoke list in
+[`relay-check`](../skills/relay-check/SKILL.md); the ask-first list in
+the generated `AGENTS.md` (production).
 
 ## The meters
 
@@ -135,8 +133,8 @@ seams it names**, and the pilot's measured leak rate (~22% of units
 planner-direct) ships in the receipts rather than being hidden. The
 constructive fix is deliberate window anchoring, so expiry stops
 ambushing sessions. *Lives in:*
-[economics.md](economics.md#window-anchoring---you-control-the-clock);
-the honest cons in the README.
+[economics.md](economics.md#window-anchoring); the honest trade in the
+README.
 
 ### July 11 - the executor allowance died mid-wave
 
@@ -147,8 +145,8 @@ $40 creeps** - the `MODEL:` header is a routing decision with real money
 attached. Portability: the unit was delivered anyway, by a *different*
 executor reading the exact same block file, with zero repo edits - the
 roles-not-tools claim proven live, under pressure, by accident.
-*Lives in:* [economics.md](economics.md#where-the-40-creeps); the
-level-mobility guarantee everywhere.
+*Lives in:* [economics.md](economics.md#where-the-40-creeps); the usage
+fallbacks in [handoff.md](../skills/relay-setup/references/handoff.md).
 
 ## State files
 
@@ -161,8 +159,9 @@ before any work began. The fix is the two-tier split every generated
 setup now ships with: **the state file is CAPPED (~300 lines), and aged
 session logs move VERBATIM to an append-only archive** that only the
 planner reads, only when planning or gating. History is preserved;
-nobody pays for it by default. *Lives in:* manifest items S1/S2; the
-generated state-file template's cap rule.
+nobody pays for it by default. *Lives in:* the
+~40-line cap on `docs/STATE.md` in
+[`relay-setup`](../skills/relay-setup/SKILL.md) step 5.
 
 ## Process erosion (the human is a failure mode too)
 
@@ -174,8 +173,9 @@ so it was never silently treated as having happened. This is the
 steering layer's honest limit and its guarantee in one event: a human
 with git access can override any speed bump ("erosion-resistant, not
 foolproof"), and what the layer actually promises is that no deviation
-is silent. *Lives in:* the framing at the top of
-[steering.md](steering.md); manifest item M3's speed-bump design.
+is silent. *Lives in:* the
+release gate's trigger phrase
+([release-gate.md](../skills/relay-check/references/release-gate.md)).
 
 ### July 12 - "this once" (the second recorded deviation)
 
@@ -185,7 +185,8 @@ findings at the owner's instruction ("this once"), recorded at the time
 un-root-caused finding on the diagnose-first track anyway. Same shape as
 July 4: explicit, recorded, correctable. Two erosion events in six
 weeks, both visible, is the mechanism working.
-*Lives in:* [steering.md](steering.md#the-one-line-version).
+*Lives in:* the rule that deviations are recorded, never silent
+([when-it-goes-wrong.md](../skills/relay-check/references/when-it-goes-wrong.md)).
 
 ### Unstated precedents expand
 
@@ -195,8 +196,8 @@ workflow **stated it as a formal exception with a boundary** (when
 diagnosis was ~95% of the work and the fix is trivial, the diagnosing
 agent ships it; anything implementation-heavy goes to the executor,
 however small). Unstated precedents expand; stated ones hold their
-shape. *Lives in:* the diagnosis-block rules
-([protocol.md](protocol.md#the-loop)).
+shape. *Lives in:* diagnosis tasks in
+[`relay-plan`](../skills/relay-plan/SKILL.md).
 
 ## Autonomous mode (young scars, disclosed as such)
 
@@ -207,8 +208,8 @@ remembers the last-used model, and a dispatch run without an explicit
 model flag silently inherited an exhausted named model - and
 quota-refused while the cheap tier sat available. The ritual now
 **passes the model flag explicitly on every single dispatch**.
-*Lives in:* the generated dispatch ritual; the honest catches in
-[autonomous.md](autonomous.md#the-honest-catches).
+*Lives in:* "pass the model flag every time" in
+[handoff.md](../skills/relay-setup/references/handoff.md).
 
 ### The headless-CLI hang (defensive scar)
 
@@ -217,8 +218,8 @@ not a pilot incident - the pilot adopted the defense before being burned.
 Executor CLIs' non-interactive print modes can hang indefinitely, so the
 ritual never waits unbounded: **hard timeout, background task, and on
 hang - kill, retry once, then descend the ladder or escalate.**
-*Lives in:* the dispatch ritual's timeout discipline
-([autonomous.md](autonomous.md#the-honest-catches)).
+*Lives in:* the hard timeout in
+[handoff.md](../skills/relay-setup/references/handoff.md).
 
 ---
 

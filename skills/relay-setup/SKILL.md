@@ -1,308 +1,262 @@
 ---
 name: relay-setup
-description: Install or upgrade this workflow in a project - fill the setup manifest, build a check command that can fail, generate the agent contract and task queue, render the per-tool adapters, and run the first lap. Use when someone asks to set up, install, adopt, or upgrade this workflow.
+description: Install this workflow in a project, or adjust an existing install - work out which AI plans and tools the person has, assign the planner and builder seats, wire up automatic handoff, build a check command that can fail, and run one practice task. Use when someone asks to set up, install, or adopt this workflow, or to change it later - a new tool, a new or cancelled plan, a different builder, or going manual or automatic.
 ---
 
-# relay-setup - install the whole workflow
+# relay-setup - install it, or adjust it
 
 > [!NOTE]
 > **Human, reading this on GitHub?** This page is written for your
-> *agent*. Your part is one line of it:
+> *agent*. Your part is one line. Open a coding agent in your project's
+> folder and paste:
 >
 > ```
 > Read https://github.com/Sethysethyseth/the-poor-mans-agentic-workflow/blob/main/skills/relay-setup/SKILL.md and set me up.
 > ```
 >
-> Paste that into a coding agent opened in your project's folder. It reads
-> the rest of this page, shows you what it found, and asks you to confirm
-> once. About twenty minutes later your repo has the workflow in it and
-> you've run one practice task through it, start to finish.
->
-> **Nothing below this box is yours to do.** It's the agent's checklist,
-> and it's long because it's thorough - not because this is.
+> It looks at your project and your tools, asks you a couple of
+> questions, and runs one practice task. Run it again any time something
+> changes - you switch tools, add a second plan, cancel one - and it
+> adjusts instead of reinstalling.
 
-**This file is self-contained on purpose.** Someone may have handed you
-this URL with no clone of this repo and no skill support - everything
-needed to install is here, in this file and the two references below.
+**This file is self-contained on purpose.** You may have been handed this
+URL with no copy of the repo. Everything needed is here and in the
+`references/` files next to it, read only when you reach them.
 
-Self-contained means you need no *other file*. It does not mean you need
-no repo: this installs into the adopter's project, so you need their
-project in front of you. Step 0 checks that before anything else.
-
-Two reference files sit next to this one for the jobs that don't fit
-inline. Read them only when you reach them:
-
-- **`references/check-lane.md`** - building a check command that can
-  actually fail, and proving it (question P2/P2a, step 6).
-- **`references/upgrading.md`** - upgrading an install that already
-  exists without destroying local edits, and re-verifying claims that
-  rot.
-
-**Already installed? This is also the upgrade path** - go to
-`references/upgrading.md` instead of re-running the install.
-
-**Done when:** the project holds a filled manifest, a generated agent
-contract, a state file, a task queue with one starter task, adapters for
-the tools in use, and one completed lap through the loop.
-
-**Time:** ~20 minutes, most of it the lap.
+**Done when:** the project has a confirmed manifest, the generated files,
+the handoff wired for the seats in use, and one practice task that went
+through the whole loop.
 
 ---
 
 ## Step 0 - are you where the code is?
 
-Answer this before reading anything about the project, because it decides
-whether there is anything to read. Not "can you fetch a URL" - you just
-did. The question is whether you have a filesystem, a shell, and the
-adopter's repo in front of you.
+You need a filesystem, a shell, and the person's project. If you are a
+chat assistant working from a link, the install can't happen here. Say
+so once and hand it over:
 
-**If you don't**, you are a chat assistant working from a link, and the
-install cannot happen here. Every step needs the repo: step 1 infers the
-manifest from files you can't open, step 5 writes into `.claude/skills/`,
-step 6 needs a live builder session and a real commit. Say so and hand
-the install over - roughly:
+> This has to run where your code is. Open a coding agent (Claude Code,
+> Codex, Cursor, or similar) in your project's folder and paste the same
+> line you gave me.
 
-> This one has to run where your code is. I can read the skill from here,
-> but I can't see your repo, write files into it, or run the first lap.
-> Open a coding agent in your project's folder and paste the same line
-> you gave me:
->
-> ```
-> Read https://github.com/Sethysethyseth/the-poor-mans-agentic-workflow/blob/main/skills/relay-setup/SKILL.md and set me up.
-> ```
->
-> [Claude Code](https://claude.com/claude-code) is what most people use;
-> any coding agent CLI works. Nothing to install first - whatever
-> terminal you already have is fine.
+Then stop. Don't offer to generate files from pasted config, and don't
+offer a menu.
 
-Then stop, in that turn. Specifically, do not:
-
-- **ask which project it is** - "set me up" already answered that. It's
-  whichever repo they're sitting in, and you can't see it either way.
-- **offer to do steps 1-4 from pasted config.** The manifest is worth
-  something because it was inferred from the repo's own evidence; one
-  assembled from a pasted `package.json` teaches the adopter that this is
-  a document generator. It isn't.
-- **offer a menu.** One exit, stated once. They're two minutes from a
-  terminal where this works.
-
-**If you do** have the repo, keep going.
+**Already installed?** If `docs/relay-manifest.md` exists, go to
+[Adjusting an install](#adjusting-an-install). Don't reinstall over it.
 
 ---
 
-## Before you start
+## Step 1 - read the project, and ask about plans
 
-Confirm four things and stop if one fails:
+Read before asking. From the repo itself, work out: is it a git repo
+(`git init` if not), is it inside a cloud-synced folder (OneDrive,
+Dropbox, Drive - warn, they cause lock hangs), what proves it still works
+(test or build scripts, CI config), whether there's a database,
+production, or a deploy branch.
 
-1. **It's a git repo.** The whole protocol lives in git. `git init` if not.
-2. **The repo is outside cloud sync.** OneDrive/Dropbox/Drive cause
-   file-lock hangs and stale reads - a documented scar. Worktrees
-   especially must live outside sync.
-3. **At least one coding agent CLI is installed** - Claude Code, Cursor,
-   Codex, whichever. The workflow is tool-neutral; it needs one to start.
-4. **The project's runtime runs** - whatever the check command will need.
+From the machine, work out which agent tools are installed - check for
+`claude`, `codex`, `cursor-agent`, `gemini`, `copilot`, `opencode`, and
+anything else on the PATH that looks like a coding agent.
 
----
+**Then ask the one thing you can't see:** *"Which AI plans do you pay
+for, or use for free?"* (ChatGPT Free/Plus, Claude Pro, Cursor Pro, and
+so on). This decides everything below, so ask it plainly and early.
 
-## Step 1 - read the project, don't interview the human
+## Step 2 - assign the seats
 
-Read the repo before asking anything: package manifests, test and build
-scripts, linter config, CI config, entry points, deploy hints, whether a
-database is present. You are inferring the manifest answers from
-evidence, and you will tag each inference with what you saw.
+There are two seats, and the whole economy of this workflow is putting
+the right model in each:
 
-The human should confirm your findings once, not answer a questionnaire.
+- **The planner** plans the work and checks it. Needs the best judgment
+  available. Short sessions, little output. It is the one in control: it
+  hands off work and lands it.
+- **The builder** writes the code from a task file. Needs volume, not
+  brilliance, as long as the task was written well. Can be more than one
+  agent - list them in order of preference.
 
-## Step 2 - write the manifest
+Starting points by budget. **These are defaults, not rules** - tools and
+models change faster than this file, and if what the person has offers a
+better arrangement, propose it and write down why.
 
-Create `docs/relay-manifest.md` with the answers below. **Every question
-has a default that works.** An adopter who changes nothing gets a
-complete, strict setup. Write the default in unless the repo's evidence
-says otherwise; tag inferred answers (`check command: npm test - found in
-package.json`).
+| Budget | Planner | Builder | Handoff |
+| --- | --- | --- | --- |
+| **Free** | The free agent's best model | The same agent, fresh session | Automatic if the tool can start a fresh session by itself, else by hand |
+| **$20** | The plan's strongest model | The same plan's cheaper model | Automatic, through a subagent or the tool's command-line mode |
+| **$40** | Whichever plan they trust most for judgment | The other plan | Automatic, through the builder's command-line mode |
 
-**The conversation is never the record.** However an answer was reached,
-it lands in this file before anything is generated - so choices are
-versioned, re-consultable when levels change, and generation is
-reproducible from the file alone.
+**Free tier: check before promising.** Free allowances are small, change
+often, and are often unpublished. Fetch the vendor's own pricing or help
+page and tell the person what you found, with the date - never from
+memory. If the free tier can't run a coding agent at all, say so and
+suggest the cheapest plan that can. Size the practice task to fit.
 
-### Tools and level
+**Picking the handoff.** Prefer, in order, whatever the planner's tool
+actually supports:
 
-- **T1. Tools in use** - which coding agents will play the roles. Decides
-  which adapters get rendered in step 5. *Default: whichever CLI is
-  installed.*
-- **T2. Level** - `0` one agent no protocol (generates nothing);
-  `1` the relay dispatched by hand; `2` a second seat or model tier;
-  `3` the loop dispatches itself. *Default: 1.*
-  Level 1 dispatches by copy-paste **on purpose** - handing the task file
-  over yourself is the only way to see exactly what context the builder
-  gets, and that is what makes a bad task file debuggable later. Say this to
-  the adopter; it is the level's whole point.
-  Only if they pick `3`, mention terminal panes once:
-  [WezTerm](https://wezterm.org/) is the one to reach for - multiplexing
-  built in, same program on every platform - or tmux if they already live
-  in it. A convenience, not a requirement, and not worth raising below
-  Level 3. `docs/autonomous.md` has the trade-offs.
-- **T3. Model tiers** - task files carry a `MODEL:` header so dispatch is one
-  glance. *Default: `frontier | mid | cheap`.*
+1. **A subagent with its own model** - the planner starts the builder
+   inside its own session, on a cheaper model (in Claude Code, a
+   `.claude/agents/` file with a `model:` line).
+2. **The builder's command-line mode** - the planner runs the builder
+   non-interactively (`claude -p`, `codex exec`, `cursor-agent -p`, and
+   so on).
+3. **By hand** - the person pastes one line into the builder.
 
-### Project
+**Verify the flags on this machine** with `--help` before writing them
+down. How each option works, and what makes it safe to leave running:
+`references/handoff.md`.
 
-- **P1. Shape** - web app / API / CLI / library / scripts / data / docs.
-  Controls phrasing only. *Default: unspecified.*
-- **P2. Check command** - the one command that proves the project still
-  works, re-runnable fresh in under ~2 minutes. **This is the answer worth
-  real effort** - it is what every review re-runs forever.
-  *Default: name what exists, and BUILD A MINIMAL ONE if nothing does.*
-  Don't record an absence and move on. Decide the command now; step 6
-  builds it through the loop. **How to pick one and how to prove it:
-  `references/check-lane.md`.**
-- **P2a. Falsifiability** - anything this setup creates is proven RED
-  before it is accepted: break something trivial, run it, watch it fail,
-  revert, watch it pass. *Default: ON, not deletable for commands setup
-  creates.* A check nobody has watched fail is an unverified claim, and
-  unverified claims are refused everywhere else here.
-- **P3. Release flow** - is there a branch whose push deploys, and a
-  production environment at the end of it? *Default: release branch
-  `main`, no auto-deploy assumed.*
+## Step 3 - write the manifest
 
-### The gate (ask-first items)
+Create `docs/relay-manifest.md`. It is the record: every later run of
+this skill, and of `relay-tune`, reads it instead of asking again. Tag
+each answer with where it came from (`check: npm test - found in
+package.json`, `plans: told by the person`).
 
-Hands-off by default; these stop and ask. Include or exclude here - never
-by hand-editing a generated file later.
+- **Plans** - what they have, with the date.
+- **Seats** - planner (tool + model); builders in preference order (tool
+  + model + handoff method + the exact command or subagent name).
+- **Handoff mode** - `auto` or `manual`. *Default: auto, where the seats
+  allow it.* Manual is still offered: it is the clearest way to see
+  exactly what the builder is given, and some people want that for the
+  first few tasks.
+- **Check command** - the one command that proves the project works, in
+  under ~2 minutes. If none exists, decide one now; the practice task
+  builds it. How to pick and prove it: `references/check-command.md`.
+- **Ask-first list** - stops even in auto mode. *Defaults, all on:* merge
+  to the release branch, only after the person types the trigger phrase
+  verbatim (*default `"push to main"`*); anything touching production;
+  database migrations; irreversible git or file operations; installing
+  dependencies. Plus anything project-specific: emails, payments,
+  publishing.
+- **Escalate instead of guess** - *defaults:* schema design, security
+  surfaces, production incidents, debugging the planner can't close,
+  delivered work and spec disagreeing in a way the task doesn't settle.
+- **Skills** - which of the five are installed, and any changes the
+  person asked for (step 4).
+- **Version** - the upstream commit or date this was installed from.
 
-- **G1. Release merge + trigger phrase.** *Default: ON, phrase
-  `"push to main"`.* Enthusiasm is never authorization.
-- **G2. Production touches.** *Default: ON; deletable only with no prod.*
-- **G3. Migrations, any environment.** *Default: ON; deletable only with
-  no database.* The migration lands before dependent code deploys.
-- **G4. Irreversible local ops.** *Default: ON. Not deletable.*
-- **G5. Dependency installs.** *Default: ON. Not deletable.*
-- **G6. Project irreversibles** - emails, payments, webhooks, publishing.
-  *Default: none listed.*
+## Step 4 - confirm once
 
-### State and cadence
+Show a short summary: the plans, who sits in which seat, how handoff will
+happen, the check command, and the ask-first list. Plain words - the
+person should be able to say yes to "your tests run with `npm test`"
+without knowing what a check command is.
 
-- **S1. State file.** *Default: `docs/STATE.md`*, capped ~40 lines,
-  carrying a "Next action (human):" line that is never left empty.
-- **S2. Single writer.** *Default: ON, the reviewer. Not deletable* - it
-  is the root-cause fix for the workflow's worst accident class.
-- **S3. Queue directory.** *Default: `docs/tasks/`.*
-- **M1. Cadence** - honest dispatch/review round-trips per week; a unit
-  costs ~3 touches. Controls how big the planner sizes units.
-- **M2. Escalation triggers.** *Default:* schema/data-model design;
-  security surfaces; production incidents; root-cause debugging review
-  can't close; delivered work and spec disagreeing in a way the task file
-  doesn't settle.
+**Then show the skills**, one line each, and ask if they want any
+changed, dropped, or added:
 
-### Extras
+| Skill | When it runs |
+| --- | --- |
+| `relay-setup` | Installing, or changing tools, plans, or seats |
+| `relay-plan` | A goal needs turning into task files |
+| `relay-build` | A task has been handed to the builder |
+| `relay-check` | Work is waiting to be checked and landed |
+| `relay-tune` | A new model or tool came out, the rules feel heavy, or a skill is missing |
 
-- **V1. Visual skill map** - a single self-contained HTML page showing
-  every skill installed here and when each one fires, regenerated by
-  `skill-map` whenever the set changes. *Default: ask.*
-  **This is the one question to ask out loud rather than infer**, because
-  it's a matter of taste rather than evidence, and it costs nothing to
-  skip. Put it plainly: *"Want a visual page showing your skills and when
-  each one kicks in? It's one HTML file you can open in a browser -
-  entirely optional."* Record the answer either way; `skill-map` reads it
-  and never generates the page unprompted.
+`relay-plan`, `relay-build` and `relay-check` are the loop - say that
+dropping one breaks it. The other two are optional. If they want a skill
+changed, make the change during install and record it in the manifest so
+an upgrade never undoes it.
 
-## Step 3 - one confirmation pass
+Write the corrections back into the manifest before generating anything.
 
-Show a short summary of what you inferred and which defaults stand. Not
-an interrogation - the adopter should be able to confirm "your tests run
-with `npm test`" on sight without knowing what a check command is. Name the
-check command explicitly so a lane that proves nothing can be vetoed. Write
-corrections back into the manifest.
+## Step 5 - generate
 
-## Step 4 - generate
+From the manifest alone:
 
-From the manifest alone, ask zero questions it answers:
+- **`AGENTS.md`** at the repo root - the rules every agent reads every
+  session. Fill `references/agents-template.md`. It includes the
+  **handoff recipe** for these seats, so changing seats later means
+  editing one section. Keep it under ~80 lines; every line is paid for
+  by every session.
+- **`docs/STATE.md`** - what landed, what's in flight, and a
+  `Next action (human):` line that is never empty. Under ~40 lines.
+- **`docs/tasks/`** with one practice task, `u0-hello-relay.md`, written
+  with `relay-plan`'s format.
+- **`.gitignore`** entry for `DELIVERY.md`.
+- **The skills**, copied where each tool looks for them, plus anything
+  the handoff needs:
 
-- **`AGENTS.md`** at the repo root - the agent contract. Roles, the
-  check command, verify-before-trust, the gate assembled from G1-G6, and
-  pointers to everything else. Keep it under ~70 lines; it is loaded by
-  every agent every session, and length here is a tax on all of them.
-- **`<S1>`** - the state file, with the next-action line pre-filled.
-- **`<S3>`** with a `BLOCK.md` describing the task format, and
-  **`<S3>/u0-hello-relay.md`**, the starter task for step 6.
-- A `.gitignore` entry for `DELIVERY.md`.
-- **If V1 is on**, the visual skill map - generated by `skill-map` after
-  the adapters are rendered, so it reflects what actually landed.
+| Tool | Write |
+| --- | --- |
+| Claude Code | `CLAUDE.md` containing `@AGENTS.md`; skills in `.claude/skills/`; a builder subagent in `.claude/agents/` if that's the handoff; ask-first items as permission settings where possible |
+| Codex | `AGENTS.md` is read directly; skills in its skills folder |
+| Cursor | `.cursor/rules/` pointing at `AGENTS.md`; skills in its skills folder |
+| Anything else | Wherever it reads `AGENTS.md` and skills from |
 
-Stamp every generated file with one header line: `generated from
-the-poor-mans-agentic-workflow <version>, <date>`. Version plus the
-manifest makes regeneration reproducible.
+Skill folder locations move between versions: **check the tool's own
+docs or `--help` for where it reads skills from** rather than trusting
+this table.
 
-## Step 5 - render the adapters
+**Point, don't copy.** Tool-specific files point at `AGENTS.md` and the
+skills; they never restate a rule. A copied rule drifts, and then
+switching tools means a rewrite instead of a re-render.
 
-Same content, one copy, per-tool dialect. Render only for the tools in
-T1; adding another later is one more render, never a content fork.
+Stamp each generated file with one line: `generated by relay-setup
+<version>, <date>`.
 
-The five skills are `relay-setup`, `relay-plan`, `relay-execute`,
-`relay-review`, and `skill-map`. Skills are an open standard, so most
-tools read the folder directly; the adapter is only about where each tool
-looks for them.
+## Step 6 - the practice task
 
-| Tool | Render |
-|---|---|
-| Claude Code | `CLAUDE.md` importing `AGENTS.md`; the skills into `.claude/skills/`; gate items as permission settings |
-| Cursor | `.cursor/rules/` pointing at `AGENTS.md`, skills in the skills directory |
-| Codex / other | `AGENTS.md` alone - it is the cross-tool standard |
+One lap through the loop teaches it better than any page, and proves the
+wiring works. Narrate as you go.
 
-**Adapters point, they never restate.** A copied rule is a rule that
-drifts. This is what makes moving from one tool to another a re-render
-instead of a rewrite.
+The practice task is either a one-line change whose `DONE WHEN` runs the
+check command, or - if the project had no check command - building it,
+with proof that it can fail.
 
-## Step 6 - the first lap (~15 minutes)
+1. **Hand off** using the recipe just written: start the subagent, run
+   the command, or (manual mode) ask the person to paste
+   *"Read `docs/tasks/u0-hello-relay.md` and run relay-build on it."*
+2. **The builder stops** with `DELIVERY.md` written and nothing
+   committed. Point out that the stop is the design working.
+3. **Check it** with `relay-check`: re-run the check command fresh,
+   audit the report, make one commit, update the state file.
+4. **Show what happened:** one task file, a builder that never saw the
+   chat, one commit, and a state file naming what's next.
 
-One lap through the full loop teaches the relay better than any docs
-read, and doubles as the smoke test that the generated files work. Your
-role is narrator: say what to do, then point at what just happened.
-
-The starter task file takes one of two shapes:
-
-- **A lane already existed** - the task file is a trivial change (one README
-  line) whose `DONE WHEN` includes running that lane.
-- **Setup is building the lane** - the task file establishes it, and
-  `DONE WHEN` demands the P2a proof: the lane shown FAILING against a
-  deliberate trivial break, then passing once reverted.
-
-The lap:
-
-1. **Dispatch.** At Level 1 the human opens a fresh builder session and
-   pastes one line: *"Read `docs/tasks/u0-hello-relay.md` and execute
-   it."* That paste is the lesson - it is the moment you can see exactly
-   what the builder was given and what it wasn't.
-2. **Watch it stop.** It changes the code, writes `DELIVERY.md`, and ends
-   its turn without committing. The stop is the protocol working. (If the
-   lane needs a package installed, it stops and asks - that's G5, and the
-   human runs it.)
-3. **Review.** A fresh session audits the report against the tree,
-   re-runs the lane - **both halves of the red-then-green proof if this
-   lap built it** - commits with SHA verification, and updates the state
-   file including its next-action line.
-4. **Look at what happened.** One task file file, three actors, zero shared
-   chat context, one commit, and a state file that says what's next. Real
-   units are the same lap with bigger task files. If the lap built the lane,
-   the adopter now owns the instrument every future review re-runs -
-   built through the loop, on the first unit, which is the cheapest it
-   will ever be to add.
+If the automatic handoff fails here, fix it now, not on a real task. If
+it can't be fixed, fall back to manual, record why in the manifest, and
+tell the person.
 
 ---
 
-## Stop condition
+## Adjusting an install
 
-Stop when the manifest is filled and confirmed, the files are generated
-and stamped, the adapters are rendered, and one lap is complete: task file
-dispatched, builder stopped uncommitted with a report, reviewer made
-exactly one commit, state file names the next action.
+Run when the manifest already exists. Typical reasons: a new tool, a plan
+added or cancelled, a different builder, wanting manual or automatic
+handoff, or wanting to change a skill.
 
-The other legitimate stop is step 0: no repo, so the install is handed
-over in one turn and nothing is generated. A clean handoff is a success,
-not a failure - a half-install carried across by copy-paste is the
-failure.
+1. **Read the manifest and `AGENTS.md`.** Say back what's set up now, in
+   two or three lines.
+2. **Ask what changed**, unless they already said. Re-detect installed
+   tools; don't trust the old list.
+3. **Re-assign seats** with step 2's reasoning, and re-check free-tier or
+   plan facts that the change depends on.
+4. **Update only what the change touches:** the manifest, the handoff
+   section of `AGENTS.md`, and the tool-specific files. A new tool gets
+   its files rendered; a dropped tool's files get removed, after showing
+   the list.
+5. **Never touch local rules.** Anything in `AGENTS.md` or a skill that
+   the project added itself - a gotcha, a rule from something that went
+   wrong - stays exactly as it is.
+6. **Prove the new wiring** with one small real or practice task through
+   the new handoff before calling it done.
 
-Do not invent questions the manifest already answers. Do not generate
-before the confirmation pass. If something can't be determined, say so
-and use the printed default rather than guessing silently.
+Pulling in upstream improvements, or re-thinking the rules for a newer
+model, is `relay-tune`'s job, not this one.
+
+---
+
+## Stop conditions
+
+- **Install:** manifest confirmed, files generated, handoff wired, one
+  lap complete.
+- **Adjust:** manifest updated, affected files re-rendered, new wiring
+  proven on one task.
+- **No repo (step 0):** handed over in one turn, nothing generated. That
+  is a success, not a failure.
+
+Don't ask what the manifest already answers. Don't generate before the
+confirmation. If something can't be determined, say so and use the
+default.

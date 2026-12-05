@@ -1,6 +1,6 @@
 # Upgrading an existing install, and re-checking facts that rot
 
-Referenced by `relay-setup`. Two jobs that both mean "the world moved on":
+Referenced by `relay-tune`. Two jobs that both mean "the world moved on":
 pulling this workflow's changes into a project that already has it, and
 re-verifying claims about prices, plans, and tools.
 
@@ -8,7 +8,7 @@ re-verifying claims about prices, plans, and tools.
 
 ## Part 1 - upgrading an install
 
-A project that installed this workflow holds generated files: a contract,
+A project that installed this workflow holds generated files: `AGENTS.md`,
 a state file, a queue, adapters, skills. Some have been edited on purpose
 - the project's own gotchas, its check command, a rule its own review
 produced.
@@ -24,7 +24,7 @@ overwritten without being named in the report.
 ### 1. Find the installed version
 
 In order: the `version:` line in the manifest; a version stamp in the
-generated contract's header; or nothing at all. **If there's no stamp, say
+`AGENTS.md` header; or nothing at all. **If there's no stamp, say
 so** - treat the version as unknown rather than guessing it from how the
 files look. Also record when the last upgrade ran; a six-month-old install
 and a week-old one need different amounts of care.
@@ -44,7 +44,7 @@ Sort every difference into exactly one bucket:
   Safe to apply.
 - **Local moved.** Upstream unchanged since install; local differs. This
   is a deliberate edit. **Never touch it.**
-- **Both moved.** The only case that needs a human.
+- **Both moved.** The only case that needs the person.
 
 Can't tell which bucket - usually because the installed version is unknown?
 It's "both moved." Guessing in the safe direction costs a question;
@@ -55,7 +55,7 @@ guessing wrong costs someone's rule.
 State what upstream changed **and why** - the upstream commit message, not
 your paraphrase of the diff. State what the local edit does. Say whether
 they actually conflict; most don't, and those merge cleanly. For a real
-conflict, present both and let the human choose. Do not average them, and
+conflict, present both and let the person choose. Do not average them, and
 do not prefer upstream because it's newer - **the local edit usually
 exists because something went wrong in that project**, and upstream
 doesn't know about it.
@@ -64,7 +64,7 @@ doesn't know about it.
 
 - The check command still runs.
 - The state file still names exactly one next action.
-- Every skill the contract references still exists at its path.
+- Every skill `AGENTS.md` names still exists at its path.
 - Adapters still point at the source files, and none has grown a *copy* of
   content that belongs in one. **Adapter drift is the failure this
   architecture exists to prevent.**
@@ -81,8 +81,8 @@ edit, named individually.** That last list is what earns trust in the next
 upgrade. Then update the manifest's version - never stamp a version you
 didn't actually apply.
 
-**Never upgrade a level.** Moving from Level 1 to Level 2 has a cost
-attached; that belongs to the human. **Never delete a project's
+**Never change seats or plans as part of an upgrade.** Anything with a
+cost attached belongs to the person, through `relay-setup`. **Never delete a project's
 scar-tissue entries** because upstream reorganized that file - local
 incident history is the project's, not upstream's.
 
@@ -118,7 +118,7 @@ visibly stale, and a false date is invisible.
 - **Unchanged and verified** - update the date. This is a real result; the
   claim is now fresh.
 - **Changed** - update the value, the date, and everything downstream. If
-  it breaks something the README claims structurally (a level's price, a
+  it breaks something the README claims structurally (a tier's price, a
   door that was free and isn't), say so loudly - that's a content
   decision, not a date edit.
 - **Could not verify** - leave the old date untouched and say so. Never

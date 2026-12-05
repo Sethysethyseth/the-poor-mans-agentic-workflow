@@ -4,6 +4,13 @@ This page is the full paper trail for the two-seat workflow's measured results.
 Everything claimed in the README and economics.md traces here; every number is
 inline so the page stands alone.
 
+> [!NOTE]
+> **These numbers are from the earlier version of this workflow:** two
+> $20 plans, every handoff pasted by hand. The current default - handoff
+> runs itself, and the $20 tier splits work across one plan's models -
+> has no receipts of its own yet beyond the seven automatic tasks below.
+> They are kept as a historical record, not re-dated or smoothed.
+
 ---
 
 ## What was measured and how

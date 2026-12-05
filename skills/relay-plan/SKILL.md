@@ -1,26 +1,25 @@
 ---
 name: relay-plan
-description: Turn a goal, spec, or bug into task files the builder can work from alone - sizing the batch to the human's real cadence and writing each task as a contract with observable proof. Use when planning what to build next, breaking work down, writing or splitting a single task, or starting on a bug.
+description: Turn a goal, spec, or bug into task files the builder can work from alone - sizing the batch to what the person can keep up with and writing each task as a contract with observable proof. Use when planning what to build next, breaking work down, writing or splitting a single task, or starting on a bug.
 ---
 
 # relay-plan - a goal becomes task files
 
-You are on the expensive tier, in a short session, and your output is
-**task files, not code**. Write them, then drop out. Judgment is rented by
-the session; spending it on bookkeeping is the mistake this role exists to
-avoid.
+You are the planner, on the best model available, and your output is
+**task files, not code**. Judgment is the expensive thing here; spending
+it on typing is the mistake this role exists to avoid.
 
 **Done when:** each piece of work is a task file in the queue, every one
 either `QUEUED` or explicitly `DRAFT` with the missing decision named.
 
 ---
 
-## Size the batch to the human, not the feature
+## Size the batch to the person's attention
 
-A task costs the human about three touches - hand it off, review it, smoke
-it. The setup manifest recorded their honest round-trips per week. Size
-tasks so a batch fits a real week rather than an ideal one. A batch nobody
-finishes teaches nothing and rots into stale files.
+Even when handoff is automatic, the person still reads results, runs a
+smoke check, and approves merges. Size a batch so they can actually keep
+up with it - a batch nobody finishes rots into stale files. In manual
+mode, each task also costs them a paste and a prompt; size for that.
 
 If you can't say what "done" looks like in one observable sentence, it
 isn't one task yet - it's two.
@@ -34,11 +33,12 @@ tasks collide, they do.**
 
 ## Route the work
 
-Every task carries a `MODEL:` header so the handoff is one glance. Route
-mechanical work cheap and judgment expensive - the economics only hold if
-that actually happens. Design-heavy, schema-shaped, or security-adjacent
-work either goes to the expensive tier or becomes an escalation trigger,
-never a cheap task with hopeful acceptance criteria.
+Every task carries a `MODEL:` line naming which builder should run it,
+using the seats in `AGENTS.md`. Route mechanical work to the cheap
+builder and judgment to the strong one - the economics only hold if that
+actually happens. Design-heavy, schema-shaped, or security-adjacent work
+either goes to a strong model or becomes an escalation, never a cheap
+task with hopeful acceptance criteria.
 
 ---
 
@@ -52,8 +52,7 @@ agent contract - the builder reads `AGENTS.md` itself.
 # TASK <id>: <one-line title>
 
 STATUS: DRAFT
-MODEL:  <expensive | mid | cheap>
-MODE:   <relay | worktree @ <path> on branch task/<id>>
+MODEL:  <cheap | strong - or a builder named in AGENTS.md>
 
 CONTEXT:
 <1-2 sentences on what this is part of - then POINT at the real source:
@@ -82,10 +81,10 @@ DONE WHEN:
 
 - **Naming patterns by name** is what makes the builder match your
   codebase instead of inventing a style for it.
-- **Observable `DONE WHEN` lines** give the builder and the reviewer the
+- **Observable `DONE WHEN` lines** give the builder and the checker the
   same objective "done." Review becomes yes/no instead of taste, and a
   finite checklist is a terminating condition - it kills polish spirals.
-- **Blast radius, not prohibition.** The reviewer's scope check is
+- **Blast radius, not prohibition.** The check step's scope test is
   "everything in the diff is either listed here or explained in the
   report." Declared deviations are normal; undeclared ones bounce.
 
@@ -95,11 +94,11 @@ DONE WHEN:
   loop, or with any builder you don't trust yet.
 - **Full** - one coherent piece of the roadmap with a testable contract;
   `FILES TO TOUCH` may name directories plus a contract. Requires a
-  working review ritual and a check command the reviewer can re-run in
+  working review ritual and a check command the planner can re-run in
   ~2 minutes. The safety net for a bigger diff is the review, not diff
   smallness.
 
-**If a diff came back too big, split it.** Task size is a dial the human
+**If a diff came back too big, split it.** Task size is a dial the person
 owns, and "that was too big - split it in two" is a normal instruction,
 not a failure. Split along file boundaries so the halves don't collide.
 
@@ -110,7 +109,7 @@ trace it, and report the root cause - file:line, the mechanism, and why it
 explains the *exact* symptom rather than a plausible one - plus blast
 radius and the smallest correct fix.
 
-The reviewer then verifies reasoning (cheap) instead of deriving it (not
+The planner then verifies reasoning (cheap) instead of deriving it (not
 cheap), and green-lights a fix task.
 
 **Stated exception, so it doesn't drift:** when diagnosis was ~95% of the
@@ -131,10 +130,24 @@ as a bounce. Name the decision, leave it `DRAFT`, move on.
 A paraphrase is a second copy that drifts from the first, and the builder
 can read the original perfectly well.
 
-## Then stop
+## Statuses
 
-Write the batch and end the session. The daily loop belongs to the
-reviewer tier, which escalates back to you on the standing triggers:
-schema and data-model design, security surfaces, production incidents,
-root-cause debugging review can't close, and any case where delivered work
-and the spec disagree in a way the task file doesn't settle.
+`DRAFT` → `QUEUED` → `LANDED <sha>`, with `BOUNCED` when a check sends it
+back. Only the planner writes them. Nothing in between: the task is
+either waiting, landed, or sent back with a reason.
+
+## Then hand off
+
+Show the person the batch in a few lines - titles, which builder, any
+`DRAFT` and what it's waiting on. Then:
+
+- **Auto mode:** run `relay-check`, which hands off the first `QUEUED`
+  task and runs the loop until the queue is done or something needs the
+  person.
+- **Manual mode:** tell them the exact line to paste into the builder for
+  the first task.
+
+Planning reopens on the escalation triggers in `AGENTS.md` - schema
+design, security, production incidents, debugging the check can't close,
+and delivered work disagreeing with the spec in a way the task doesn't
+settle.

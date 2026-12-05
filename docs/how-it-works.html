@@ -384,14 +384,14 @@ h1 {
 
   <header>
     <p class="eyebrow">The Poor Man's Agentic Workflow</p>
-    <h1>One task, five stops, two agents.</h1>
+    <h1>One task, five stops, two models.</h1>
     <p class="standfirst">This is the whole workflow. A task rides the line from left to right; the
-    color of each stop tells you <b>who is paying for it</b>. Your job is the two gray stops — and
-    that is genuinely all of it.</p>
+    color of each stop tells you <b>who is paying for it</b>. Your job is the gray stop at the
+    end: say yes to anything that merges or deploys.</p>
     <div class="legend">
-      <span class="key"><span class="swatch" style="background:var(--smart)"></span><b>Smart agent</b> — expensive, short bursts</span>
-      <span class="key"><span class="swatch" style="background:var(--cheap)"></span><b>Cheap agent</b> — commodity typing</span>
-      <span class="key"><span class="swatch" style="background:var(--you)"></span><b>You</b> — one pasted line</span>
+      <span class="key"><span class="swatch" style="background:var(--smart)"></span><b>Smart model</b> — plans and checks, short bursts</span>
+      <span class="key"><span class="swatch" style="background:var(--cheap)"></span><b>Cheap model</b> — does the typing</span>
+      <span class="key"><span class="swatch" style="background:var(--you)"></span><b>You</b> — approve merges and deploys</span>
     </div>
   </header>
 
@@ -400,7 +400,7 @@ h1 {
       <div class="rail"><div class="railfill" id="railfill"></div></div>
       <div class="token" id="token"><span class="pulse"></span></div>
       <button class="stop" data-owner="smart" data-i="0"><span class="dot">01</span><span class="stoplabel">Plan</span></button>
-      <button class="stop" data-owner="you"   data-i="1"><span class="dot">02</span><span class="stoplabel">Hand off</span></button>
+      <button class="stop" data-owner="smart" data-i="1"><span class="dot">02</span><span class="stoplabel">Hand off</span></button>
       <button class="stop" data-owner="cheap" data-i="2"><span class="dot">03</span><span class="stoplabel">Build</span></button>
       <button class="stop" data-owner="smart" data-i="3"><span class="dot">04</span><span class="stoplabel">Check</span></button>
       <button class="stop" data-owner="you"   data-i="4"><span class="dot">05</span><span class="stoplabel">Land</span></button>
@@ -414,7 +414,7 @@ h1 {
 
   <section class="panel" id="panel" aria-live="polite">
     <div>
-      <span class="who" id="who" data-owner="smart">Smart agent</span>
+      <span class="who" id="who" data-owner="smart">Smart model</span>
       <h2 id="ptitle">Plan</h2>
       <div id="pbody"></div>
     </div>
@@ -429,7 +429,7 @@ h1 {
 
   <section class="note">
     <div>
-      <h3>Why two agents</h3>
+      <h3>Why two models</h3>
       <p>Thinking is expensive and short. Typing is cheap and long. Paying premium rates for
       both is the thing that costs $200 a month — <b>so don't.</b></p>
     </div>
@@ -439,9 +439,9 @@ h1 {
       <b>re-runs the tests itself</b> rather than believing the report.</p>
     </div>
     <div>
-      <h3>Why you're in the loop</h3>
-      <p>Handing the task over yourself is the only way to see exactly what the builder was
-      told. <b>That's what makes a bad task debuggable.</b></p>
+      <h3>Why it runs itself</h3>
+      <p>The builder gets a task file and nothing else, so the planner can hand it over as
+      well as you can. <b>Want to watch? Switch to pasting it yourself, any time.</b></p>
     </div>
   </section>
 
@@ -453,7 +453,7 @@ h1 {
 
   var STOPS = [
     {
-      owner: "smart", who: "Smart agent", title: "Plan the task",
+      owner: "smart", who: "Smart model", title: "Plan the task",
       body: [
         "The expensive model reads your goal and writes <em>one task file</em>: what to build, which files to touch, which existing patterns to follow, and — the part that matters — <em>how anyone will know it worked</em>.",
         "It writes the task down completely, because the agent that builds it will arrive with no memory of this conversation."
@@ -464,18 +464,18 @@ h1 {
       ]
     },
     {
-      owner: "you", who: "You", title: "Hand it over",
+      owner: "smart", who: "Smart model", title: "Hand it over",
       body: [
-        "You paste <em>one line</em> into the cheap agent. Not a summary, not context, not a conversation — just a pointer to the file.",
-        "This is deliberately manual at the start. Watching the handoff is how you learn what the builder actually receives."
+        "The planner starts the builder itself — as a subagent on a cheaper model, or by running your second plan's command-line tool. It passes <em>one line</em>: a pointer to the task file. Not a summary, not the conversation.",
+        "Prefer to see it happen? Hand it over yourself by pasting that line. Same file, same result — you can switch at any time."
       ],
       fields: [
-        ["Costs you", "About four seconds."],
-        ["You paste", "<span class='mono-inline'>read docs/tasks/&lt;task&gt;.md and execute it</span>", true]
+        ["Costs you", "Nothing. It's automatic."],
+        ["The line", "<span class='mono-inline'>relay-build docs/tasks/&lt;task&gt;.md</span>", true]
       ]
     },
     {
-      owner: "cheap", who: "Cheap agent", title: "Build it",
+      owner: "cheap", who: "Cheap model", title: "Build it",
       body: [
         "The commodity model does the volume work: writes the code, runs the tests itself, and writes down what it did — files touched, real test output, evidence for each requirement.",
         "Then it <em>stops</em>. It does not commit, and it does not tidy up anything it wasn't asked to touch."
@@ -486,21 +486,21 @@ h1 {
       ]
     },
     {
-      owner: "smart", who: "Smart agent", title: "Check the work",
+      owner: "smart", who: "Smart model", title: "Check the work",
       body: [
-        "A fresh session — no memory of building it — reads the report against the actual code and <em>runs every test again itself</em>.",
+        "The planner — which didn't write a line of it — reads the report against the actual code and <em>runs every test again itself</em>.",
         "This is the step that earns the whole workflow. An agent will tell you it finished something it didn't finish; checking the claim instead of trusting it is what catches that. If it doesn't hold up, the task goes <em>back to stop 03</em> unchanged."
       ],
       fields: [
         ["Costs you", "A short expensive session."],
-        ["You do", "Say the builder stopped."]
+        ["You do", "Nothing, unless it asks."]
       ]
     },
     {
       owner: "you", who: "You", title: "Land it",
       body: [
-        "Passing work gets committed, and the next task goes out. But <em>merging and deploying never happen on their own</em> — not at any level, not even when the loop is running itself.",
-        "Anything that touches production waits for you to say so, in words. Enthusiasm is not authorisation."
+        "Passing work gets committed, and the next task goes out on its own. But <em>merging and deploying never happen on their own</em> — not at any tier, not even when the loop is running itself.",
+        "Anything that touches production waits for you to say so, in words. Enthusiasm is not authorization."
       ],
       fields: [
         ["Costs you", "One decision."],
