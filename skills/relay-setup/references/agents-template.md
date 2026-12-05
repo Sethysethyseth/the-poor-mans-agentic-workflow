@@ -81,17 +81,21 @@ system and correct the file.
 ## Ask first - in every mode
 
 Everything else is hands-off: run commands, edit, commit locally, push
-working branches. These stop and wait for the person:
+working branches. The person chose these; change them with `relay-setup`.
 
+`<Only the items the manifest keeps:>`
 1. **Merge into `<release branch>`** - only after they type
-   `"<trigger phrase>"` exactly, then one command at a time.
+   `"<trigger phrase>"` exactly. `<or: merges automatically once the
+   check and smoke check pass>`
 2. **Production** - `<prod identifiers>`.
 3. **Database migrations**, in any environment.
-4. **Irreversible operations** - `reset --hard`, `clean`, force-push,
-   deleting branches or files in bulk.
-5. **Installing dependencies** - anything that changes a manifest or
+4. **Installing dependencies** - anything that changes a manifest or
    lockfile.
+5. **Irreversible operations, always** - `reset --hard`, `clean`,
+   force-push, deleting branches or files in bulk.
 `<6. project-specific: emails, payments, webhooks, publishing>`
+
+Smoke check: `<the agent, with <how> | the person>`.
 
 Approval for one is never approval for another.
 

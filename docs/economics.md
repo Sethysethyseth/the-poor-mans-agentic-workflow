@@ -127,17 +127,3 @@ the price of every step being auditable. When handoff is automatic, that
 tax moves from your time to the planner's tokens - it doesn't disappear.
 The ~40-line cap on the handoff file keeps it down, because every session
 reads it.
-
-## What the split actually moved (measured)
-
-From the pilot's 37 tasks over 10 days (2026-07-02 to 07-11), on two $20
-plans with handoffs pasted by hand: **78.4% of tasks and 80.7% of diff
-bytes were delivered by the builder**, so the split wasn't skewed toward
-small tasks. The builder's 534 KB of diff is a **floor** of roughly
-127-162K tokens; with an assumed (not measured) 5-10x session overhead,
-roughly 0.6-1.6M tokens of work moved off the $20 planner plan.
-
-Caveats: the second number is an assumption-driven range, nobody ran the
-counterfactual, and it excludes the tokens the planner spent checking.
-Method and raw data: [receipts.md](receipts.md),
-[receipts-data.json](receipts-data.json).

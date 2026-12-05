@@ -10,7 +10,8 @@ without the AI quietly shipping work it didn't finish.**
 A strong model plans the work and checks it. A cheaper model writes the
 code. The check **re-runs the tests itself** instead of believing the
 builder's report, so nothing lands just because an agent said "done". The
-handoffs run themselves; you approve anything that merges or deploys.
+handoffs run themselves, and you decide how much of the rest - smoke
+testing, merging, deploying - it does on its own.
 
 Nothing lives in anyone's chat history. Each task is a file, and a
 handoff file (`docs/HANDOFF.md`) tells the next session - any agent, any
@@ -84,40 +85,19 @@ work across tools. Setup shows you the list and lets you change it.
 **Built to change with the models.** `relay-tune` re-checks which model
 belongs in which seat, and which rules a newer model no longer needs, so
 the workflow doesn't hold a better model back. A few rules never loosen:
-the check re-runs the tests, the builder never commits, and merges,
-deploys and anything destructive wait for you.
+the check re-runs the tests, the builder never commits, and anything
+irreversible waits for you.
 
 ## The honest trade
 
-- **You pay in attention, not just money.** You still read results, run
-  a smoke check, and approve merges.
-- **Usage limits are real.** At $20 everything shares one limit; a heavy
-  week can still lock you out.
-- **Everything has to be written down.** The builder starts cold on
-  purpose, and the task file and handoff file are all it gets. That's
-  what keeps the work checkable and the sessions untangled - but a thin
-  task file means a wrong build.
-- **Bad at open-ended work.** "Figure out why it's slow" doesn't split
-  into tasks; it lands on your planner and eats its limit.
+- **Usage limits are real.** At $20 everything shares one limit, and a
+  heavy week can still lock you out. Open-ended debugging can't be handed
+  to the cheaper model, so it draws on the planner's share.
 - **It only works if the check happens.** Skip it and this becomes cheap
   unreviewed AI code - worse than either alternative.
 
-## The receipts
-
-<a href="docs/receipts.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/receipts-chart-dark.svg">
-    <img alt="Code commits per month on a production app, July to November 2026: the cheap builder wrote 160 of 253, most of them from July to October; in November most work moved to the planner building directly." src="docs/receipts-chart.svg" width="100%">
-  </picture>
-</a>
-
-Four months on a production app, two $20 plans: **183 tasks** landed
-through the loop, **119** of them handed off automatically, and **9**
-sent back by the check before they could land. In the first ten days
-alone, the loop caught two bugs that would have broken production. In November most work moved to the planner building
-directly, and the receipts say so. Every number, and how it was counted:
-[docs/receipts.md](docs/receipts.md). Every rule and the incident that
-caused it: [docs/scar-tissue.md](docs/scar-tissue.md).
+Every rule here, and the incident that caused it:
+[docs/scar-tissue.md](docs/scar-tissue.md).
 
 ## License
 

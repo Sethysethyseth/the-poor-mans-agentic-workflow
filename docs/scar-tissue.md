@@ -11,7 +11,7 @@ scars too, and a workflow that only documents its agents' mistakes is
 lying by omission.
 
 Dates are from the pilot's own record (July 2026); every entry traces to
-the pilot's queue index, state-file archive, or receipts files.
+the pilot's queue index, state-file archive, or commit history.
 
 ---
 
@@ -103,7 +103,7 @@ In the source project's earlier history, code that depended on a schema
 change deployed before the migration ran - and took down login in
 production. The pilot then caught the same class **twice more at
 review** (two units flagged for code-ahead-of-DB sequencing before any
-deploy - the "2 would-have-broken-prod defects" in the receipts). The
+deploy - the two would-have-broken-prod defects of the pilot). The
 rule: **the migration lands before the dependent code deploys, always,
 in every environment**, and migrations are a gated, human-run track -
 pushing code never migrates a database. *Lives in:* the
@@ -130,7 +130,7 @@ planner built two units directly itself rather than waste the paid
 window, bypassing the executor seat entirely. Nothing broke; that is
 the point. **The seat split leaks under meter pressure at exactly the
 seams it names**, and the pilot's measured leak rate (~22% of units
-planner-direct) ships in the receipts rather than being hidden. The
+planner-direct) is published rather than hidden. The
 constructive fix is deliberate window anchoring, so expiry stops
 ambushing sessions. *Lives in:*
 [economics.md](economics.md#window-anchoring); the honest trade in the

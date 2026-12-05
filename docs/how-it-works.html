@@ -386,12 +386,12 @@ h1 {
     <p class="eyebrow">The Poor Man's Agentic Workflow</p>
     <h1>One task, five stops, two models.</h1>
     <p class="standfirst">This is the whole workflow. A task rides the line from left to right; the
-    color of each stop tells you <b>who is paying for it</b>. Your job is the gray stop at the
-    end: say yes to anything that merges or deploys.</p>
+    color of each stop tells you <b>who is paying for it</b>. The gray stop at the end is
+    yours to automate or keep: you choose what merges and deploys on its own.</p>
     <div class="legend">
       <span class="key"><span class="swatch" style="background:var(--smart)"></span><b>Smart model</b> — plans and checks, short bursts</span>
       <span class="key"><span class="swatch" style="background:var(--cheap)"></span><b>Cheap model</b> — does the typing</span>
-      <span class="key"><span class="swatch" style="background:var(--you)"></span><b>You</b> — approve merges and deploys</span>
+      <span class="key"><span class="swatch" style="background:var(--you)"></span><b>You</b> — choose what runs on its own</span>
     </div>
   </header>
 
@@ -499,12 +499,12 @@ h1 {
     {
       owner: "you", who: "You", title: "Land it",
       body: [
-        "Passing work gets committed, and the next task goes out on its own. But <em>merging and deploying never happen on their own</em> — not at any tier, not even when the loop is running itself.",
-        "Anything that touches production waits for you to say so, in words. Enthusiasm is not authorization."
+        "Passing work gets committed, and the next task goes out on its own. Merging and deploying are <em>your call at setup</em>: wait for you to say the word, or happen on their own once the check and a smoke test pass.",
+        "Either way, anything irreversible — force-pushes, mass deletes — always stops and asks."
       ],
       fields: [
-        ["Costs you", "One decision."],
-        ["You do", "Say the word. Or don't."]
+        ["Costs you", "One decision, once."],
+        ["You do", "Choose: say the word each time, or let it ship."]
       ]
     }
   ];

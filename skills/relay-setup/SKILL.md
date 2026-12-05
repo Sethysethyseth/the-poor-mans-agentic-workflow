@@ -123,12 +123,18 @@ package.json`, `plans: told by the person`).
 - **Check command** - the one command that proves the project works, in
   under ~2 minutes. If none exists, decide one now; the practice task
   builds it. How to pick and prove it: `references/check-command.md`.
-- **Ask-first list** - stops even in auto mode. *Defaults, all on:* merge
-  to the release branch, only after the person types the trigger phrase
-  verbatim (*default `"push to main"`*); anything touching production;
-  database migrations; irreversible git or file operations; installing
-  dependencies. Plus anything project-specific: emails, payments,
-  publishing.
+- **Ask-first list** - what stops and waits for the person, even in auto
+  mode. **Ask; don't assume.** Some people want every merge gated; others
+  let the agent merge and deploy once the check (and smoke check) pass.
+  Both are fine. *Defaults, each one the person can turn off:* merge to
+  the release branch only after they type a trigger phrase (*default
+  `"push to main"`*); anything touching production; database migrations;
+  installing dependencies. Plus anything project-specific: emails,
+  payments, publishing. **Always on, not removable:** irreversible git or
+  file operations (`reset --hard`, force-push, bulk deletes).
+- **Smoke check** - who looks at the running product after a change: the
+  person, or the agent, if it can drive the app itself (a browser, a
+  device, a test rig). *Default: the agent if it can, else the person.*
 - **Escalate instead of guess** - *defaults:* schema design, security
   surfaces, production incidents, debugging the planner can't close,
   delivered work and spec disagreeing in a way the task doesn't settle.

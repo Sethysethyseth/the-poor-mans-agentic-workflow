@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="One task traveling five stops: Plan on the smart model, Hand off automatically, Build on the cheap model, Check on the smart model, Land, where merges and deploys wait for you. The check can send work back from Check to Build.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="One task traveling five stops: Plan on the smart model, Hand off automatically, Build on the cheap model, Check on the smart model, Land, automatically or with your approval - your choice. The check can send work back from Check to Build.">
 <style><![CDATA[
   .paper  { fill: #12181F; }
   .edge   { fill: none; stroke: #253040; stroke-width: 1; }
@@ -101,7 +101,7 @@
   <circle class="youS" cx="894" cy="180" r="21" fill="none" stroke-width="3"/>
   <text class="mono you" x="894" y="185" font-size="12" font-weight="700" text-anchor="middle">05</text>
   <text class="sans ink" x="894" y="228" font-size="15" font-weight="700" text-anchor="middle">Land</text>
-  <text class="sans soft" x="894" y="246" font-size="12" text-anchor="middle">merges wait for you</text>
+  <text class="sans soft" x="894" y="246" font-size="12" text-anchor="middle">auto, or your call</text>
 </g>
 
 <!-- send-back arc, clear of the labels -->
@@ -118,5 +118,5 @@
 <circle class="cheap" cx="330" cy="374" r="6"/>
 <text class="sans soft" x="344" y="379" font-size="13"><tspan class="ink" font-weight="600">Cheap model</tspan> — does the typing</text>
 <circle class="you" cx="600" cy="374" r="6"/>
-<text class="sans soft" x="614" y="379" font-size="13"><tspan class="ink" font-weight="600">You</tspan> — approve merges and deploys</text>
+<text class="sans soft" x="614" y="379" font-size="13"><tspan class="ink" font-weight="600">You</tspan> — choose what runs on its own</text>
 </svg>

@@ -54,7 +54,7 @@ Go through `AGENTS.md`, the skills, and the task format. Sort each rule:
 
 - **Structural - keep regardless of model.** The check re-runs the tests
   itself. The builder never commits. One writer for git and state. Task
-  files are self-contained. Ask-first items wait for the person. These
+  files are self-contained. Irreversible operations wait for the person. These
   aren't patches for a weak model; they're what makes the work checkable
   at all, and they hold for any model.
 - **Compensating - candidates to loosen.** Rules that exist because a
@@ -125,8 +125,8 @@ real task through the loop to prove nothing broke.
 ## What this skill must never do
 
 - **Change anything without a yes.** It proposes.
-- **Loosen a structural rule** - the check, the single writer, the
-  ask-first list.
+- **Loosen a structural rule** - the check, the single writer,
+  irreversible operations waiting for the person.
 - **Trust memory about models, prices or tools.** Check first-party
   sources, and say when you couldn't.
 - **Overwrite a local rule** with an upstream one. Local rules usually

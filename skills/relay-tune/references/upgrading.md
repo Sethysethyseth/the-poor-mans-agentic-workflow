@@ -127,8 +127,8 @@ visibly stale, and a false date is invisible.
 
 ### What is not volatile
 
-Receipts and incident history are historical records, not claims about the
-present. Do not refresh them, re-date them, or smooth their numbers. Same
+Incident history is a historical record, not a claim about the
+present. Do not refresh it, re-date it, or smooth its numbers. Same
 for any number in a delivery report - recompute it from the underlying
 data file rather than trusting the report that quoted it. A wrong number
 that looks plausible because the totals happen to match is exactly how bad

@@ -77,8 +77,10 @@ wasn't here.
   branch. If this branch isn't merged yet, its row in "Open branches"
   says what's on it and what happens next. Notes that are no longer
   current move word for word to `docs/HANDOFF-ARCHIVE.md`.
-- Give the person a smoke list: 3-6 concrete things to look at on the
-  running product. Checks prove the code; only eyes prove the product.
+- Smoke check: 3-6 concrete things to look at on the running product.
+  Checks prove the code; only eyes prove the product. If `AGENTS.md`
+  says the agent smokes, run it yourself and record what you saw;
+  otherwise hand the list to the person.
   Once a task passed an 11-line audit clean and the smoke check still
   found two live bugs. In auto mode, collect these and hand them over
   once per batch.
@@ -104,7 +106,8 @@ stopping:
 
 **Stop the loop and tell the person when:**
 
-- the queue is empty, or the batch is done - hand over the smoke list;
+- the queue is empty, or the batch is done - smoke it, or hand over the
+  smoke list;
 - one task has been sent back **twice** - something about it needs a
   human or a better task file;
 - an escalation trigger fires;
@@ -119,9 +122,11 @@ Both paths run the same task files; nothing needs changing to switch.
 ## Before anything merges or deploys
 
 Per-task checks can't see problems *between* tasks. Before a batch
-merges, run the release review in `references/release-gate.md`, then
-**wait for the person's trigger phrase, word for word**. Never merge on
-your own confidence or on "looks good".
+merges, run the release review in `references/release-gate.md`. Then
+follow `AGENTS.md`: if merging is on the ask-first list, **wait for the
+person's trigger phrase, word for word** - never "looks good", never
+your own confidence. If they chose automatic merges, merge once the
+review and smoke check pass, and report exactly what merged.
 
 ## When something goes wrong
 
